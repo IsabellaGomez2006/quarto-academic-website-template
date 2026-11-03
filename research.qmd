@@ -32,4 +32,4 @@ I'm interested in how people participate in public life, how communities differ,
 I'd like to anaylze the tweets of our current president during his first term.
 
 ```{=html}
-<iframe src="research_poster.html" width="100%" height="600px"></iframe>
+<iframe src="research_poster (2).html" width="100%" height="600px"></iframe>
