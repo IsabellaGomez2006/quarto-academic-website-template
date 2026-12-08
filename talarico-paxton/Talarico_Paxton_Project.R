@@ -121,6 +121,9 @@ clips |> group_by(speaker) |>
 
 # P-3 | TRANSCRIBE EVERY CLIP WITH WHISPER (SLOW: RUN ONCE) ----------------
 # Raw machine output is saved, so you never need to rerun this block.
+# NOTE: the saved outputs/transcripts_raw.csv for clips t06, t06b, p05 and p05b was made
+# with Whisper small (faster-whisper), because audio.whisper's model download was not
+# reachable where it was run. To redo it with base.en, delete that file and rerun.
 # base.en is more accurate than the tiny.en model used in class; it is ~150 MB.
 if (!file.exists("outputs/transcripts_raw.csv")) {
   library(audio.whisper)
@@ -170,10 +173,15 @@ issue_dictionary <- data.frame(
            "corruption", "corrupt", "scandal", "scandals", "impeached", "impeachment", "accountable", "accountability", "billionaires", "donors",
            "god", "faith", "jesus", "church", "christian", "scripture", "pray", "prayer",
            "health", "healthcare", "medicaid", "medicare", "insurance", "hospitals", "abortion",
-           "school", "schools", "teachers", "teacher", "education", "students", "vouchers"),
+           "school", "schools", "teachers", "teacher", "education", "students", "vouchers",
+           "oil", "gas", "energy", "drilling", "pipeline", "pipelines",
+           "socialist", "socialists", "socialism", "communist", "marxist", "radical", "radicals", "woke"),
   issue = c(rep("immigration_border", 7), rep("economy_costs", 10),
             rep("corruption_accountability", 10), rep("faith", 8),
-            rep("health", 7), rep("education", 7)))
+            rep("health", 7), rep("education", 7),
+            rep("energy", 6), rep("socialism_radical", 8)))
+# energy and socialism_radical were added after reading the transcripts (Paxton's clips
+# talk about oil and gas and call Talarico a socialist), as the comment above says to.
 
 # Phrases are counted on the full lower-case text with str_count().
 hedge_pattern <- "\\b(maybe|perhaps|possibly|probably|seems|i guess|i suppose|somewhat|sort of|kind of)\\b"
@@ -410,7 +418,8 @@ issue_summary
 
 issue_labels <- c(immigration_border = "Immigration & border", economy_costs = "Economy & costs",
                   corruption_accountability = "Corruption & accountability", faith = "Faith",
-                  health = "Health", education = "Education")
+                  health = "Health", education = "Education", energy = "Energy",
+                  socialism_radical = "Socialism & \"radical\"")
 issue_summary <- issue_summary |> mutate(issue_label = recode(issue, !!!issue_labels))
 # POSTER FIGURE 2: issue words per 100 words, by candidate.
 fig2 <- ggplot(issue_summary, aes(reorder(issue_label, per_100), per_100, fill = speaker)) +
@@ -459,6 +468,8 @@ framing_summary <- research |>
             mean_faces = mean(detected_faces), .groups = "drop")
 framing_summary
 # POSTER FIGURE 4: one dot per checked frame; face size = his face box as % of the frame.
+# (Skipped until at least one frame is checked "yes" in data/frame_checks.csv.)
+if (any(research$largest_is_speaker %in% "yes")) {
 fig4 <- ggplot(filter(research, largest_is_speaker %in% "yes"),
                aes(source_type, largest_face_pct, color = speaker)) +
   geom_boxplot(aes(group = interaction(source_type, speaker)), fill = "grey95",
@@ -472,6 +483,7 @@ fig4 <- ggplot(filter(research, largest_is_speaker %in% "yes"),
   theme_minimal(base_size = 20)
 fig4
 ggsave("outputs/fig4_framing.png", fig4, width = 9, height = 3.1, dpi = 300)
+}
 # Larger = tighter close-up. In ads the campaign chooses the shot; in news coverage the
 # outlet does. Compare the same candidate across the two, not just the two candidates.
 
@@ -531,6 +543,7 @@ write.csv(model_table, "outputs/model_table.csv", row.names = FALSE)
 write.csv(corrections, "outputs/transcript_corrections.csv", row.names = FALSE)
 write.csv(octave_check, "outputs/pitch_octave_check.csv", row.names = FALSE)
 # Example frame for the poster: the checked frame with the tightest close-up, box drawn.
+if (any(research$largest_is_speaker %in% "yes")) {
 example <- research |> filter(largest_is_speaker %in% "yes") |>
   slice_max(largest_face_pct, n = 1, with_ties = FALSE)
 picture <- image_scale(image_read(example$frame_file), "640x640>")
@@ -544,6 +557,7 @@ image_write(marked_picture, "outputs/example_frame.jpg")
 writeLines(paste0(example$speaker, ", ", example$event_title, " (", example$event_date,
                   "). Face box = ", round(example$largest_face_pct, 1), "% of frame."),
            "outputs/example_frame_caption.txt")
+}
 
 # For the website: the two typical clips from P-10, with a label each.
 file.copy(talarico_clip$audio_file, "outputs/listen_talarico.wav", overwrite = TRUE)

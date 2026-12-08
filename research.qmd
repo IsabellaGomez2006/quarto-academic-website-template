@@ -35,16 +35,17 @@ I'm interested in how people participate in public life, how communities differ,
 
 ## Final project: Talarico vs. Paxton {#final-project}
 
-[POLS 4130 FINAL PROJECT · FALL 2026 · RESULTS IN PROGRESS]{.project-label}
+[POLS 4130 FINAL PROJECT · FALL 2026 · FIRST RESULTS]{.project-label}
 
 In the 2026 Texas U.S. Senate race, how did James Talarico (D) and Ken Paxton (R) sound, what
 did they talk about, and how did the camera show them? I measure speech audio, Whisper
 transcripts and video frames in R. Every number on the poster comes straight from the code.
 
 ::: {.callout-note}
-## Results in progress
-Highlighted boxes on the poster, the figures and the audio clips fill in once every clip has
-been measured, every transcript checked by ear and every face box checked by eye.
+## First results: 4 clips
+The poster, figures and audio below come from the first four clips: two from each
+candidate's final rally on November 2, 2026. With so few short clips every interval is wide,
+so read them as a first look. The full plan is 12 clips per candidate.
 :::
 
 ### Poster
@@ -158,12 +159,12 @@ candidate's voice only, with one still frame from the middle of each clip:
 
 Sources: the campaigns' YouTube channels, C-SPAN and TV news.
 
-**Sources gathered so far** (clips still to be cut):
+**Sources gathered so far:**
 
 - [Talarico's final Houston rally before Election Day](https://www.facebook.com/houstonchronicle/videos/james-talarico-made-his-final-houston-rally-before-election-day-drawing-a-packed/1134969108991523/) (Houston Chronicle): general-election speech
 - [Paxton vs. Talarico comments ahead of the election](https://www.facebook.com/foxsanantonio/videos/paxton-vs-talarico-comments-ahead-of-elections/1393251792589805/) (Fox San Antonio): general election, both candidates
 - [Campaign video on YouTube](https://www.youtube.com/watch?v=lSU9_xt_p_4): to be checked
-- *James Talarico and Ken Paxton Deliver Final Campaign Speeches Ahead of Texas Senate Vote* (AC1B): both final rallies on Nov. 2, 2026, Talarico at Stubb's BBQ in Austin and Paxton at Matt's Rancho Martinez in Allen
+- *James Talarico and Ken Paxton Deliver Final Campaign Speeches Ahead of Texas Senate Vote* (DRM News): both final rallies on Nov. 2, 2026. **Used: the first 4 clips** (2 per candidate)
 - [Election-night coverage](https://www.texastribune.org/2026/11/03/texas-ken-paxton-james-talarico-us-senate-elections-2026/) (Texas Tribune): Talarico's victory speech in Austin and Paxton's concession in Dallas, Nov. 3, 2026; speech videos still to be found
 
 **Pipeline:** video → clip (WAV) + mid-clip still → audio measures, Whisper transcript, face
