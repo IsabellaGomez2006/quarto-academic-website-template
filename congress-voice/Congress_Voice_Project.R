@@ -397,7 +397,7 @@ fig1 <- ggplot(fig1_data, aes(gender, value)) +
   labs(x = NULL, y = NULL, color = "Party") +   # the poster heading carries the title
   theme_minimal(base_size = 20)
 fig1
-ggsave("outputs/fig1_delivery_by_gender.png", fig1, width = 9, height = 6.2, dpi = 300)
+ggsave("outputs/fig1_delivery_by_gender.png", fig1, width = 9, height = 5.2, dpi = 300)
 
 
 # P-9 | DOES DELIVERY CHANGE WITH THE ISSUE? ------------------------------

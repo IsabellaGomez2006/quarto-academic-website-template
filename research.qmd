@@ -37,12 +37,27 @@ I'm interested in how people participate in public life, how communities differ,
 
 **What I'm learning.** Every measure needs a check by eye or ear: transcripts, face boxes and pitch tracks all make mistakes that can drive a result.
 
-[See the project page and R code](congress-voice/index.qmd)
+```{=html}
+<div class="poster-frame" style="position:relative;width:100%;aspect-ratio:1648/1248;overflow:hidden;border:1px solid #d9d6e0;border-radius:8px;margin:0.5rem 0 1rem;">
+<iframe src="congress-voice/poster.html" title="Project poster: gender and vocal delivery in congressional hearings" scrolling="no" style="position:absolute;top:0;left:0;width:1648px;height:1248px;border:0;transform-origin:0 0;"></iframe>
+</div>
+<script>
+(function () {
+  function fit() {
+    document.querySelectorAll('.poster-frame').forEach(function (w) {
+      w.querySelector('iframe').style.transform = 'scale(' + (w.clientWidth / 1648) + ')';
+    });
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
+})();
+</script>
+```
+
+[See the project page, R code and full project](congress-voice/index.qmd)
 
 ## What comes next
 
 I'd like to anaylze the tweets of our current president during his first term.
 
-```{=html}
-<iframe src="research_poster (2).html" width="100%" height="600px"></iframe>
-```

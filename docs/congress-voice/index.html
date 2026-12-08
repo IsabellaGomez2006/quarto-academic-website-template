@@ -191,14 +191,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Work in progress
+<span class="screen-reader-only">Note</span>Final showcase · results in progress
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This page describes the design and the full R pipeline. Results will be added once every transcript and face box has been checked by hand.</p>
+<p>The poster below is built by the R code from the saved results. Highlighted boxes fill in automatically once every clip has been measured, every transcript checked by ear and every face box checked by eye.</p>
 </div>
 </div>
-<p><a href="Congress_Voice_Project.R" class="btn btn-outline-primary" download="Congress_Voice_Project.R">Download the R script</a></p>
+<section id="poster" class="level2">
+<h2 data-anchor-id="poster">Poster</h2>
+<div class="poster-frame" style="position:relative;width:100%;aspect-ratio:1648/1248;overflow:hidden;border:1px solid #d9d6e0;border-radius:8px;margin:0.5rem 0 1rem;">
+<iframe src="poster.html" title="Project poster: gender and vocal delivery in congressional hearings" scrolling="no" style="position:absolute;top:0;left:0;width:1648px;height:1248px;border:0;transform-origin:0 0;"></iframe>
+</div>
+<script>
+(function () {
+  function fit() {
+    document.querySelectorAll('.poster-frame').forEach(function (w) {
+      w.querySelector('iframe').style.transform = 'scale(' + (w.clientWidth / 1648) + ')';
+    });
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
+})();
+</script>
+<p><a href="poster.html" class="btn btn-primary" target="_blank">Open the poster full size</a> <a href="Congress_Voice_Project.R" class="btn btn-outline-primary" download="Congress_Voice_Project.R">Download the R script</a> <a href="Congress_Voice_Project.zip" class="btn btn-outline-primary" download="Congress_Voice_Project.zip">Download the full project</a></p>
+<p>The full project has the R script, the poster source (<code>poster.qmd</code>), a data-collection guide and the clip template.</p>
+</section>
 <section id="question" class="level2">
 <h2 data-anchor-id="question">Question</h2>
 <p>When members of Congress question a witness, do women and men differ in speech rate, pausing and pitch movement? Does delivery shift with the issue being discussed? And do hearing cameras frame women and men the same way?</p>
@@ -215,7 +234,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="data" class="level2">
 <h2 data-anchor-id="data">Data</h2>
 <p>I use hearings where women and men on the same committee question the same witness, so the room, microphones, cameras and topic stay constant. Each clip is 45–90 seconds of one legislator questioning a witness, cut to that legislator’s voice only, plus one still frame from the middle of the clip. Sources: committee YouTube channels and C-SPAN, with member details from congress.gov.</p>
-<p><strong>Pipeline:</strong> hearing video → clip (WAV) + mid-clip still → audio measures, Whisper transcript, face boxes → one row per clip → one row per legislator.</p>
+<p><strong>Pipeline:</strong> hearing video → clip (WAV) + mid-clip still → audio measures, Whisper transcript, face boxes → one row per clip → one row per legislator → poster, rendered straight from the saved results so every number comes from the code.</p>
 </section>
 <section id="measures" class="level2">
 <h2 data-anchor-id="measures">Measures</h2>
@@ -684,7 +703,7 @@ Show the full R script
 <span id="cb1-397"><a href="#cb1-397" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">color =</span> <span class="st">"Party"</span>) <span class="sc">+</span>   <span class="co"># the poster heading carries the title</span></span>
 <span id="cb1-398"><a href="#cb1-398" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span>
 <span id="cb1-399"><a href="#cb1-399" aria-hidden="true" tabindex="-1"></a>fig1</span>
-<span id="cb1-400"><a href="#cb1-400" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"outputs/fig1_delivery_by_gender.png"</span>, fig1, <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="fl">6.2</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
+<span id="cb1-400"><a href="#cb1-400" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"outputs/fig1_delivery_by_gender.png"</span>, fig1, <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="fl">5.2</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
 <span id="cb1-401"><a href="#cb1-401" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-402"><a href="#cb1-402" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-403"><a href="#cb1-403" aria-hidden="true" tabindex="-1"></a><span class="co"># P-9 | DOES DELIVERY CHANGE WITH THE ISSUE? ------------------------------</span></span>

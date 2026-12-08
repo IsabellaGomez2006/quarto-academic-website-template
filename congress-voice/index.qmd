@@ -6,15 +6,43 @@ date: 2026-12-07
 categories: [R, audio, text as data, images, Congress, gender]
 resources:
   - Congress_Voice_Project.R
+  - Congress_Voice_Project.zip
+  - poster.html
 ---
 
 ::: {.callout-note}
-## Work in progress
-This page describes the design and the full R pipeline. Results will be added once every
-transcript and face box has been checked by hand.
+## Final showcase · results in progress
+The poster below is built by the R code from the saved results. Highlighted boxes fill in
+automatically once every clip has been measured, every transcript checked by ear and every
+face box checked by eye.
 :::
 
+## Poster
+
+```{=html}
+<div class="poster-frame" style="position:relative;width:100%;aspect-ratio:1648/1248;overflow:hidden;border:1px solid #d9d6e0;border-radius:8px;margin:0.5rem 0 1rem;">
+<iframe src="poster.html" title="Project poster: gender and vocal delivery in congressional hearings" scrolling="no" style="position:absolute;top:0;left:0;width:1648px;height:1248px;border:0;transform-origin:0 0;"></iframe>
+</div>
+<script>
+(function () {
+  function fit() {
+    document.querySelectorAll('.poster-frame').forEach(function (w) {
+      w.querySelector('iframe').style.transform = 'scale(' + (w.clientWidth / 1648) + ')';
+    });
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
+})();
+</script>
+```
+
+[Open the poster full size](poster.html){.btn .btn-primary target="_blank"}
 [Download the R script](Congress_Voice_Project.R){.btn .btn-outline-primary download="Congress_Voice_Project.R"}
+[Download the full project](Congress_Voice_Project.zip){.btn .btn-outline-primary download="Congress_Voice_Project.zip"}
+
+The full project has the R script, the poster source (`poster.qmd`), a data-collection guide
+and the clip template.
 
 ## Question
 
@@ -38,7 +66,8 @@ middle of the clip. Sources: committee YouTube channels and C-SPAN, with member 
 from congress.gov.
 
 **Pipeline:** hearing video → clip (WAV) + mid-clip still → audio measures, Whisper
-transcript, face boxes → one row per clip → one row per legislator.
+transcript, face boxes → one row per clip → one row per legislator → poster, rendered
+straight from the saved results so every number comes from the code.
 
 ## Measures
 
