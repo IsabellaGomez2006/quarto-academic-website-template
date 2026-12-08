@@ -158,6 +158,13 @@ candidate's voice only, with one still frame from the middle of each clip:
 
 Sources: the campaigns' YouTube channels, C-SPAN and TV news.
 
+**Sources gathered so far** (clips still to be cut):
+
+- [Talarico's final Houston rally before Election Day](https://www.facebook.com/houstonchronicle/videos/james-talarico-made-his-final-houston-rally-before-election-day-drawing-a-packed/1134969108991523/) (Houston Chronicle): general-election speech
+- [Paxton vs. Talarico comments ahead of the election](https://www.facebook.com/foxsanantonio/videos/paxton-vs-talarico-comments-ahead-of-elections/1393251792589805/) (Fox San Antonio): general election, both candidates
+- [Campaign video on YouTube](https://www.youtube.com/watch?v=lSU9_xt_p_4): to be checked
+- [Election-night coverage](https://www.texastribune.org/2026/11/03/texas-ken-paxton-james-talarico-us-senate-elections-2026/) (Texas Tribune): Talarico's victory speech in Austin and Paxton's concession in Dallas, Nov. 3, 2026; speech videos still to be found
+
 **Pipeline:** video → clip (WAV) + mid-clip still → audio measures, Whisper transcript, face
 boxes → one row per clip → poster, rendered straight from the saved results.
 
