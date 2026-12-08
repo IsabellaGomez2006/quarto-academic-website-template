@@ -505,6 +505,8 @@ outcomes <- c("words_per_min", "pause_pct", "mean_pause_sec", "pitch_spread_st",
 predictors <- if (n_distinct(research$context) > 1) "speaker + context" else "speaker"
 model_table <- data.frame()
 for (outcome in outcomes) {
+  usable <- research[!is.na(research[[outcome]]), ]
+  if (nrow(usable) < 4 || n_distinct(usable$speaker) < 2) next   # too few clips to compare
   model <- lm(as.formula(paste(outcome, "~", predictors)), data = research)
   one_model <- data.frame(outcome = outcome, term = names(coef(model)),
                           estimate = coef(model), conf.low = confint(model)[, 1],
