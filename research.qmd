@@ -53,7 +53,7 @@ results as a first look. The full plan adds speeches, interviews and ads from ev
 
 ```{=html}
 <div class="poster-frame" style="position:relative;width:100%;aspect-ratio:1648/1248;overflow:hidden;border:1px solid #d9d6e0;border-radius:8px;margin:0.5rem 0 1rem;">
-<iframe src="talarico-paxton/poster.html" title="Project poster: Talarico vs. Paxton" scrolling="no" style="position:absolute;top:0;left:0;width:1648px;height:1248px;border:0;transform-origin:0 0;"></iframe>
+<iframe data-poster="talarico-paxton/poster.html" src="talarico-paxton/poster.html" title="Project poster: Talarico vs. Paxton" scrolling="no" style="position:absolute;top:0;left:0;width:1648px;height:1248px;border:0;transform-origin:0 0;"></iframe>
 </div>
 <script>
 (function () {
@@ -62,6 +62,9 @@ results as a first look. The full plan adds speeches, interviews and ads from ev
       w.querySelector('iframe').style.transform = 'scale(' + (w.clientWidth / 1648) + ')';
     });
   }
+  document.querySelectorAll('iframe[data-poster]').forEach(function (f) {
+    f.src = f.getAttribute('data-poster') + '?v=' + Date.now();
+  });
   window.addEventListener('resize', fit);
   window.addEventListener('load', fit);
   fit();
@@ -69,7 +72,7 @@ results as a first look. The full plan adds speeches, interviews and ads from ev
 </script>
 ```
 
-[Open the poster full size](talarico-paxton/poster.html){.btn .btn-primary target="_blank"}
+[Open the poster full size](talarico-paxton/poster.html?v=20261208b){.btn .btn-primary target="_blank"}
 [Download the R script](talarico-paxton/Talarico_Paxton_Project.R){.btn .btn-outline-primary download="Talarico_Paxton_Project.R"}
 [Download the full project](talarico-paxton/Talarico_Paxton_Project.zip){.btn .btn-outline-primary download="Talarico_Paxton_Project.zip"}
 
@@ -115,15 +118,15 @@ results as a first look. The full plan adds speeches, interviews and ads from ev
   var shown = 0;
   items.forEach(function (item) {
     var src = item.getAttribute('data-src');
-    fetch(src, { method: 'HEAD' }).then(function (r) {
+    fetch(src + '?v=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function (r) {
       if (!r.ok) return;
       var media = item.querySelector(item.getAttribute('data-kind') === 'audio' ? 'audio' : 'img');
-      media.src = src;
+      media.src = src + '?v=' + Date.now();
       item.hidden = false;
       shown++;
       document.getElementById('cv-results-empty').hidden = true;
       var cap = item.getAttribute('data-caption');
-      if (cap) fetch(cap).then(function (c) { return c.ok ? c.text() : ''; })
+      if (cap) fetch(cap + '?v=' + Date.now(), { cache: 'no-store' }).then(function (c) { return c.ok ? c.text() : ''; })
         .then(function (t) { item.querySelector('.cv-caption').textContent = t.trim(); });
     }).catch(function () {});
   });

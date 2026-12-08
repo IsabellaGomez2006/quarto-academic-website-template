@@ -205,7 +205,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="poster" class="level3">
 <h3 data-anchor-id="poster">Poster</h3>
 <div class="poster-frame" style="position:relative;width:100%;aspect-ratio:1648/1248;overflow:hidden;border:1px solid #d9d6e0;border-radius:8px;margin:0.5rem 0 1rem;">
-<iframe src="talarico-paxton/poster.html" title="Project poster: Talarico vs. Paxton" scrolling="no" style="position:absolute;top:0;left:0;width:1648px;height:1248px;border:0;transform-origin:0 0;"></iframe>
+<iframe data-poster="talarico-paxton/poster.html" src="talarico-paxton/poster.html" title="Project poster: Talarico vs. Paxton" scrolling="no" style="position:absolute;top:0;left:0;width:1648px;height:1248px;border:0;transform-origin:0 0;"></iframe>
 </div>
 <script>
 (function () {
@@ -214,12 +214,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       w.querySelector('iframe').style.transform = 'scale(' + (w.clientWidth / 1648) + ')';
     });
   }
+  document.querySelectorAll('iframe[data-poster]').forEach(function (f) {
+    f.src = f.getAttribute('data-poster') + '?v=' + Date.now();
+  });
   window.addEventListener('resize', fit);
   window.addEventListener('load', fit);
   fit();
 })();
 </script>
-<p><a href="talarico-paxton/poster.html" class="btn btn-primary" target="_blank">Open the poster full size</a> <a href="talarico-paxton/Talarico_Paxton_Project.R" class="btn btn-outline-primary" download="Talarico_Paxton_Project.R">Download the R script</a> <a href="talarico-paxton/Talarico_Paxton_Project.zip" class="btn btn-outline-primary" download="Talarico_Paxton_Project.zip">Download the full project</a></p>
+<p><a href="talarico-paxton/poster.html?v=20261208b" class="btn btn-primary" target="_blank">Open the poster full size</a> <a href="talarico-paxton/Talarico_Paxton_Project.R" class="btn btn-outline-primary" download="Talarico_Paxton_Project.R">Download the R script</a> <a href="talarico-paxton/Talarico_Paxton_Project.zip" class="btn btn-outline-primary" download="Talarico_Paxton_Project.zip">Download the full project</a></p>
 </section>
 <section id="results-and-audio" class="level3">
 <h3 data-anchor-id="results-and-audio">Results and audio</h3>
@@ -262,15 +265,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   var shown = 0;
   items.forEach(function (item) {
     var src = item.getAttribute('data-src');
-    fetch(src, { method: 'HEAD' }).then(function (r) {
+    fetch(src + '?v=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function (r) {
       if (!r.ok) return;
       var media = item.querySelector(item.getAttribute('data-kind') === 'audio' ? 'audio' : 'img');
-      media.src = src;
+      media.src = src + '?v=' + Date.now();
       item.hidden = false;
       shown++;
       document.getElementById('cv-results-empty').hidden = true;
       var cap = item.getAttribute('data-caption');
-      if (cap) fetch(cap).then(function (c) { return c.ok ? c.text() : ''; })
+      if (cap) fetch(cap + '?v=' + Date.now(), { cache: 'no-store' }).then(function (c) { return c.ok ? c.text() : ''; })
         .then(function (t) { item.querySelector('.cv-caption').textContent = t.trim(); });
     }).catch(function () {});
   });
