@@ -80,7 +80,7 @@ results as a first look. The full plan adds speeches, interviews and ads from ev
   <p id="cv-results-empty" class="text-muted"><em>The figures, an example frame and an audio clip of each candidate appear here once the clips have been measured.</em></p>
   <figure class="cv-item" data-src="talarico-paxton/outputs/fig1_delivery_by_candidate.png" hidden>
     <img alt="Figure 1: speech rate, pause time, mean pause and pitch variation for each clip, Talarico vs. Paxton" style="width:100%">
-    <figcaption><strong>Figure 1. How they sounded.</strong> Each dot is one clip; shape = speech, interview or ad.</figcaption>
+    <figcaption><strong>Figure 1. How they sounded.</strong> Bars = each candidate's mean; dots = clips.</figcaption>
   </figure>
   <figure class="cv-item" data-src="talarico-paxton/outputs/fig2_issues_by_candidate.png" hidden>
     <img alt="Figure 2: issue words per 100 words for six issues, Talarico vs. Paxton" style="width:100%">
@@ -88,11 +88,11 @@ results as a first look. The full plan adds speeches, interviews and ads from ev
   </figure>
   <figure class="cv-item" data-src="talarico-paxton/outputs/fig3_change_over_campaign.png" hidden>
     <img alt="Figure 3: mentions of the opponent and speech rate in the primary, the general election and on election night" style="width:100%">
-    <figcaption><strong>Figure 3. Over the campaign.</strong> Mentions of the opponent and speech rate by phase.</figcaption>
+    <figcaption><strong>Figure 3. Over the campaign.</strong> Mentions of the opponent and speech rate, by phase.</figcaption>
   </figure>
   <figure class="cv-item" data-src="talarico-paxton/outputs/fig4_framing.png" hidden>
     <img alt="Figure 4: the candidate's face box as a percentage of the frame, in his own videos vs. news coverage" style="width:100%">
-    <figcaption><strong>Figure 4. How the camera showed them.</strong> One dot per second of video where the largest face is the candidate (checked by eye).</figcaption>
+    <figcaption><strong>Figure 4. How the camera showed them.</strong> Scatter plot: one dot per second of video where the largest face is the candidate (checked by eye), by seconds into the speech.</figcaption>
   </figure>
   <figure class="cv-item" data-src="talarico-paxton/outputs/example_frame.jpg" data-caption="talarico-paxton/outputs/example_frame_caption.txt" hidden>
     <img alt="Example video frame with the candidate's face box in red and the thirds of the frame dashed" style="width:100%;max-width:640px">

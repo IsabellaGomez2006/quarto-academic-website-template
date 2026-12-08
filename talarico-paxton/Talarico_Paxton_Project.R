@@ -392,13 +392,14 @@ fig1_data <- research |>
   mutate(measure = recode(measure,
     words_per_min = "Speech rate (words/min)", pause_pct = "Pause time (% of clip)",
     mean_pause_sec = "Mean pause (s)", pitch_spread_st = "Pitch variation (semitones)"))
-fig1 <- ggplot(fig1_data, aes(speaker, value)) +
-  geom_boxplot(fill = "grey90", outlier.shape = NA, width = 0.5) +
-  geom_point(aes(color = speaker, shape = context),
-             position = position_jitter(width = 0.12, seed = 4130), size = 2.5, alpha = 0.85) +
+fig1_means <- fig1_data |> group_by(speaker, measure) |> summarise(value = mean(value), .groups = "drop")
+fig1 <- ggplot(fig1_data, aes(speaker, value, fill = speaker)) +
+  geom_col(data = fig1_means, width = 0.6, alpha = 0.85) +
+  geom_point(aes(shape = context), position = position_jitter(width = 0.12, seed = 4130),
+             size = 2.4, color = "grey15") +
   facet_wrap(~ measure, scales = "free_y") +
-  scale_color_manual(values = speaker_colors, guide = "none") +
-  labs(x = NULL, y = NULL, shape = "Context") +   # the poster heading carries the title
+  scale_fill_manual(values = speaker_colors, guide = "none") +
+  labs(x = NULL, y = NULL, shape = "Context") +   # bar = mean; dots = clips
   theme_minimal(base_size = 20)
 fig1
 ggsave("outputs/fig1_delivery_by_candidate.png", fig1, width = 9, height = 5.2, dpi = 300)
@@ -448,12 +449,12 @@ fig3_data <- phase_summary |>
   pivot_longer(c(opponent_per_100, words_per_min), names_to = "measure", values_to = "value") |>
   mutate(measure = recode(measure, opponent_per_100 = "Opponent mentions / 100 words",
                           words_per_min = "Speech rate (words/min)"))
-fig3 <- ggplot(fig3_data, aes(phase, value, color = speaker, group = speaker)) +
-  geom_line(linewidth = 1.2) + geom_point(size = 3.5) +
+fig3 <- ggplot(fig3_data, aes(phase, value, fill = speaker)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.7) +
   facet_wrap(~ measure, scales = "free_y", ncol = 2) +
-  scale_color_manual(values = speaker_colors) +
+  scale_fill_manual(values = speaker_colors) +
   scale_x_discrete(labels = phase_labels) +
-  labs(x = NULL, y = NULL, color = NULL) +
+  labs(x = NULL, y = NULL, fill = NULL) +
   theme_minimal(base_size = 20) + theme(legend.position = "top")
 fig3
 ggsave("outputs/fig3_change_over_campaign.png", fig3, width = 9, height = 3.9, dpi = 300)
@@ -525,15 +526,18 @@ frame_ci
 # apart are NOT independent (it is the same shot), so the interval is far too narrow:
 # describe it, don't test it.
 
-# POSTER FIGURE 4: one dot per frame where the largest face is the candidate.
-fig4 <- ggplot(filter(frame_sample, candidate_face),
-               aes(speech, largest_face_pct, color = speech)) +
-  geom_boxplot(fill = "grey95", outlier.shape = NA, width = 0.55, color = "grey40") +
-  geom_point(aes(shape = shot), position = position_jitter(width = 0.15, seed = 4130),
-             size = 2.6, alpha = 0.8) +
-  scale_color_manual(values = speaker_colors, guide = "none") +
-  coord_flip() +
-  labs(x = NULL, y = "Candidate's face box (% of frame), one dot per second", shape = "Shot") +
+# POSTER FIGURE 4 (scatter): one dot per frame where the largest face is the candidate,
+# x = seconds into that candidate's part of the recording, y = face size.
+fig4_data <- frame_sample |>
+  filter(candidate_face) |>
+  group_by(speech) |>
+  mutate(seconds_in = recording_sec - min(recording_sec)) |>
+  ungroup()
+fig4 <- ggplot(fig4_data, aes(seconds_in, largest_face_pct, color = speech, shape = shot)) +
+  geom_point(size = 3, alpha = 0.85) +
+  scale_color_manual(values = speaker_colors) +
+  labs(x = "Seconds into the speech (one dot per second of video)",
+       y = "Face (% of frame)", color = NULL, shape = "Shot") +
   theme_minimal(base_size = 20)
 fig4
 ggsave("outputs/fig4_framing.png", fig4, width = 9, height = 3.1, dpi = 300)
