@@ -467,25 +467,76 @@ framing_summary <- research |>
             share_centered = mean(position == "center"),
             mean_faces = mean(detected_faces), .groups = "drop")
 framing_summary
-# POSTER FIGURE 4: one dot per checked frame; face size = his face box as % of the frame.
-# (Skipped until at least one frame is checked "yes" in data/frame_checks.csv.)
-if (any(research$largest_is_speaker %in% "yes")) {
-fig4 <- ggplot(filter(research, largest_is_speaker %in% "yes"),
-               aes(source_type, largest_face_pct, color = speaker)) +
-  geom_boxplot(aes(group = interaction(source_type, speaker)), fill = "grey95",
-               outlier.shape = NA, width = 0.6, position = position_dodge(width = 0.75)) +
-  geom_point(position = position_jitterdodge(jitter.width = 0.1, dodge.width = 0.75, seed = 4130),
-             size = 3, alpha = 0.85) +
-  scale_color_manual(values = speaker_colors) +
-  scale_x_discrete(labels = c(campaign = "Own channel / ad", news = "News coverage")) +
+# Q4 needs the campaigns' own videos; so far every clip frame is news coverage, so the
+# camera figure (Figure 4) uses the larger frame sample in P-9d below.
+
+
+# P-9d | PICTURES: ONE FRAME PER SECOND OF VIDEO (THE FRAME SAMPLE) --------------
+# A larger image sample from the same footage: one still per second of the screen
+# recording, saved in data/frame_sample/. Same steps as W11A-6 and P-6b.
+# data/frame_sample.csv was labeled BY EYE, frame by frame:
+#   speech      = whose speech the frame comes from (Talarico or Paxton)
+#   on_screen   = who the camera shows: Talarico, Paxton, crowd, or other (not the video)
+#   shot        = wide or close (Talarico's rally was filmed in both)
+#   player_controls = yes if the phone's play/skip buttons cover the picture
+#   largest_is_candidate = yes if the red (largest) box is the candidate's face
+frame_sample <- read.csv("data/frame_sample.csv")
+frame_sample[c("detected_faces", "largest_face_pct", "largest_x", "brightness")] <- NA
+for (i in 1:nrow(frame_sample)) {
+  picture <- image_scale(image_read(frame_sample$frame_file[i]), "640x640>")
+  faces <- image_detect_faces(picture)
+  image_size <- image_info(picture)
+  boxes <- mutate(faces$detections, area = width * height,
+                  face_pct = 100 * area / (image_size$width * image_size$height),
+                  center_x = (x + width / 2) / image_size$width)
+  largest <- slice_max(boxes, area, n = 1, with_ties = FALSE)
+  gray_pixels <- image_data(image_convert(picture, colorspace = "gray"), channels = "gray")
+  frame_sample$detected_faces[i] <- faces$nr
+  frame_sample$largest_face_pct[i] <- first(largest$face_pct)
+  frame_sample$largest_x[i] <- first(largest$center_x)
+  frame_sample$brightness[i] <- mean(as.integer(gray_pixels)) / 255
+}
+frame_sample <- frame_sample |>
+  mutate(position = cut(largest_x, breaks = c(0, 1/3, 2/3, 1), labels = c("left", "center", "right")),
+         usable = player_controls == "no" & on_screen != "other",
+         candidate_face = usable & largest_is_candidate == "yes" & on_screen == speech,
+         speech = factor(speech, levels = c("Paxton", "Talarico")))
+count(frame_sample, speech, on_screen, usable)
+# EXPECT: 116 frames; frames with the player buttons showing are kept but not measured.
+
+# Where did the camera point during each speech? (usable frames only)
+camera_summary <- frame_sample |>
+  filter(usable) |>
+  group_by(speech) |>
+  summarise(frames = n(), share_candidate = mean(on_screen == speech),
+            share_crowd = mean(on_screen == "crowd"),
+            share_wide = mean(shot == "wide"),
+            candidate_frames = sum(candidate_face),
+            mean_face_pct = mean(largest_face_pct[candidate_face]),
+            share_centered = mean(position[candidate_face] == "center"),
+            .groups = "drop")
+camera_summary
+frame_model <- lm(largest_face_pct ~ speech, data = filter(frame_sample, candidate_face))
+frame_ci <- data.frame(outcome = "frame_face_pct", term = names(coef(frame_model)),
+                       estimate = coef(frame_model), conf.low = confint(frame_model)[, 1],
+                       conf.high = confint(frame_model)[, 2], n = nobs(frame_model))
+frame_ci
+# speechTalarico = Talarico's mean face size minus Paxton's, per frame. Frames one second
+# apart are NOT independent (it is the same shot), so the interval is far too narrow:
+# describe it, don't test it.
+
+# POSTER FIGURE 4: one dot per frame where the largest face is the candidate.
+fig4 <- ggplot(filter(frame_sample, candidate_face),
+               aes(speech, largest_face_pct, color = speech)) +
+  geom_boxplot(fill = "grey95", outlier.shape = NA, width = 0.55, color = "grey40") +
+  geom_point(aes(shape = shot), position = position_jitter(width = 0.15, seed = 4130),
+             size = 2.6, alpha = 0.8) +
+  scale_color_manual(values = speaker_colors, guide = "none") +
   coord_flip() +
-  labs(x = NULL, y = "Candidate's face box (% of frame)", color = NULL) +
+  labs(x = NULL, y = "Candidate's face box (% of frame), one dot per second", shape = "Shot") +
   theme_minimal(base_size = 20)
 fig4
 ggsave("outputs/fig4_framing.png", fig4, width = 9, height = 3.1, dpi = 300)
-}
-# Larger = tighter close-up. In ads the campaign chooses the shot; in news coverage the
-# outlet does. Compare the same candidate across the two, not just the two candidates.
 
 
 # P-10 | LISTEN: CONNECT THE NUMBERS TO THE VOICES --------------------------
@@ -539,6 +590,9 @@ write.csv(context_summary, "outputs/context_summary.csv", row.names = FALSE)
 write.csv(issue_summary, "outputs/issue_summary.csv", row.names = FALSE)
 write.csv(phase_summary, "outputs/phase_summary.csv", row.names = FALSE)
 write.csv(framing_summary, "outputs/framing_summary.csv", row.names = FALSE)
+write.csv(frame_sample, "outputs/frame_sample_data.csv", row.names = FALSE)
+write.csv(camera_summary, "outputs/camera_summary.csv", row.names = FALSE)
+write.csv(frame_ci, "outputs/frame_model.csv", row.names = FALSE)
 write.csv(model_table, "outputs/model_table.csv", row.names = FALSE)
 write.csv(corrections, "outputs/transcript_corrections.csv", row.names = FALSE)
 write.csv(octave_check, "outputs/pitch_octave_check.csv", row.names = FALSE)

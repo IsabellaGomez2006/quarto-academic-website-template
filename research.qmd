@@ -42,10 +42,11 @@ did they talk about, and how did the camera show them? I measure speech audio, W
 transcripts and video frames in R. Every number on the poster comes straight from the code.
 
 ::: {.callout-note}
-## First results: 4 clips
-The poster, figures and audio below come from the first four clips: two from each
-candidate's final rally on November 2, 2026. With so few short clips every interval is wide,
-so read them as a first look. The full plan is 12 clips per candidate.
+## First results: 120 data points
+The poster, figures and audio below come from both candidates' final rallies on November 2,
+2026: 4 audio clips (sound and words) and 116 pictures, one per second of video, each labeled
+by eye. The pictures are seconds of the same shots, so they are not independent; read the
+results as a first look. The full plan adds speeches, interviews and ads from every phase.
 :::
 
 ### Poster
@@ -91,7 +92,7 @@ so read them as a first look. The full plan is 12 clips per candidate.
   </figure>
   <figure class="cv-item" data-src="talarico-paxton/outputs/fig4_framing.png" hidden>
     <img alt="Figure 4: the candidate's face box as a percentage of the frame, in his own videos vs. news coverage" style="width:100%">
-    <figcaption><strong>Figure 4. How the camera showed them.</strong> Own channel or ad vs. news coverage; only frames checked by eye.</figcaption>
+    <figcaption><strong>Figure 4. How the camera showed them.</strong> One dot per second of video where the largest face is the candidate (checked by eye).</figcaption>
   </figure>
   <figure class="cv-item" data-src="talarico-paxton/outputs/example_frame.jpg" data-caption="talarico-paxton/outputs/example_frame_caption.txt" hidden>
     <img alt="Example video frame with the candidate's face box in red and the thirds of the frame dashed" style="width:100%;max-width:640px">
@@ -148,7 +149,10 @@ explain the result.
 
 ### Data
 
-The same plan for both candidates, 12 clips each, 30–90 seconds long and cut to the
+**So far: 120 data points** from both final rallies (Nov. 2, 2026): 4 audio clips cut to the
+candidate's voice, and 116 pictures, one per second of the video, each labeled by eye.
+
+The full plan for both candidates is 12 clips each, 30–90 seconds long and cut to the
 candidate's voice only, with one still frame from the middle of each clip:
 
 | Phase | Speech | Interview | Ad |
