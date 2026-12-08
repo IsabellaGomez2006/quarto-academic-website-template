@@ -1,0 +1,88 @@
+---
+title: "Do Women and Men in Congress Sound Different on Camera?"
+subtitle: "Gender, vocal delivery and camera framing in U.S. congressional committee hearings"
+description: "POLS 4130 Computational Social Science final project (Fall 2026): audio, transcripts and video frames from committee hearings, measured in R."
+date: 2026-12-07
+categories: [R, audio, text as data, images, Congress, gender]
+resources:
+  - Congress_Voice_Project.R
+---
+
+::: {.callout-note}
+## Work in progress
+This page describes the design and the full R pipeline. Results will be added once every
+transcript and face box has been checked by hand.
+:::
+
+[Download the R script](Congress_Voice_Project.R){.btn .btn-outline-primary download="Congress_Voice_Project.R"}
+
+## Question
+
+When members of Congress question a witness, do women and men differ in speech rate,
+pausing and pitch movement? Does delivery shift with the issue being discussed? And do
+hearing cameras frame women and men the same way?
+
+## Expectations
+
+1. **H1:** Women pause less often and more briefly than men.
+2. **H2:** Women show less pitch variation than men.
+3. **H3:** The gender difference shrinks on issues coded as women's issues (education, family).
+4. **Q4 (exploratory):** Are women and men shown in equally close shots?
+
+## Data
+
+I use hearings where women and men on the same committee question the same witness, so the
+room, microphones, cameras and topic stay constant. Each clip is 45–90 seconds of one legislator
+questioning a witness, cut to that legislator's voice only, plus one still frame from the
+middle of the clip. Sources: committee YouTube channels and C-SPAN, with member details
+from congress.gov.
+
+**Pipeline:** hearing video → clip (WAV) + mid-clip still → audio measures, Whisper
+transcript, face boxes → one row per clip → one row per legislator.
+
+## Measures
+
+| Measure | How it is computed |
+|---|---|
+| Speech rate | Words ÷ clip minutes, pauses included |
+| Pause time | Share of the clip in gaps ≥ 0.3 s; mean gap length |
+| Pitch variation | SD of F0, in semitones from the speaker's own median (octave errors removed) |
+| Relative pitch | Clip median F0 compared with the speaker's usual pitch |
+| Hedges | *maybe, perhaps, I guess, kind of, sort of*… per 100 words, not counting "what kind of" |
+| Issue words | Short dictionary per issue, per 100 words, checked against the hearing's coded issue |
+| Face size | Legislator's face box as % of the frame (checked by eye) |
+
+Pitch is measured against each person's own voice, so natural voice differences don't drive
+the results. Each legislator counts once: clips are averaged within each person before women
+and men are compared, and regressions hold party constant.
+
+## Tools
+
+R packages: `tuneR` and `soundgen` (audio), `audio.whisper` (speech-to-text),
+`tidytext` and `stringr` (text), `magick` and `image.libfacedetection` (images),
+`dplyr`, `tidyr` and `ggplot2`.
+
+## Limits
+
+- A small, non-random sample: the patterns describe these hearings, not all of Congress.
+- Pause detection counts any silence.
+- The pitch tracker can jump an octave; those frames are dropped, and I report the share.
+- Loudness and face size depend on each room's microphones and camera setup.
+- The face detector misses some faces and makes false detections. There is one frame per clip,
+  and framing reflects the camera operator, not the legislator.
+- Whisper makes transcription errors; I report how many words I corrected by hand.
+
+## Code
+
+The full script is below. Run it one block at a time in RStudio.
+
+<details>
+<summary>Show the full R script</summary>
+
+```r
+{{< include Congress_Voice_Project.R >}}
+```
+
+</details>
+
+[Back to Research](../research.qmd)

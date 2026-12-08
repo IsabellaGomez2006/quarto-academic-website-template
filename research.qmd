@@ -27,9 +27,22 @@ I'm interested in how people participate in public life, how communities differ,
 
 [Read a reflection on this project](posts/learning-from-a-chart.qmd)
 
+### Gender and vocal delivery in congressional hearings
+
+[POLS 4130 FINAL PROJECT · IN PROGRESS]{.project-label}
+
+**Question.** When members of Congress question a witness, do women and men differ in speech rate, pausing and pitch movement, and do hearing cameras frame them the same way?
+
+**Approach.** Use R to measure hearing audio (speech rate, pauses, pitch), Whisper transcripts (hedges and issue words) and video frames (face size), then compare legislators while holding party constant.
+
+**What I'm learning.** Every measure needs a check by eye or ear: transcripts, face boxes and pitch tracks all make mistakes that can drive a result.
+
+[See the project page and R code](congress-voice/index.qmd)
+
 ## What comes next
 
 I'd like to anaylze the tweets of our current president during his first term.
 
 ```{=html}
 <iframe src="research_poster (2).html" width="100%" height="600px"></iframe>
+```

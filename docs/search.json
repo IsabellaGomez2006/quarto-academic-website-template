@@ -1,59 +1,129 @@
 [
   {
-    "objectID": "travel.html#niagara-falls",
-    "href": "travel.html#niagara-falls",
-    "title": "Travel & places",
-    "section": "Niagara Falls",
-    "text": "Niagara Falls\nFIELD NOTES / A DIFFERENT PACE\nSome places make it easier to slow down and pay attention. Here, the movement of the water and the scale of the landscape are a reminder to look beyond the frame of a photograph.\nI’m interested in the small details that make a place feel different: how people move through it, where they gather, and what they stop to notice."
-  },
-  {
-    "objectID": "travel.html#what-i-want-to-remember",
-    "href": "travel.html#what-i-want-to-remember",
-    "title": "Travel & places",
-    "section": "What I want to remember",
-    "text": "What I want to remember\n\nThe scenery and the cusine from each place.\nThe vast difference in culture from neighboring cities.\nI would like to spend one more week in each.\n\n\nMore observations on the blog"
-  },
-  {
-    "objectID": "posts/learning-from-a-chart.html",
-    "href": "posts/learning-from-a-chart.html",
-    "title": "What a chart can tell me",
-    "section": "",
-    "text": "A chart makes some patterns easier to see, but it also reflects a series of choices. Which observations belong in the plot? What belongs on each axis? Which differences deserve attention?"
-  },
-  {
-    "objectID": "posts/learning-from-a-chart.html#one-choice-that-matters",
-    "href": "posts/learning-from-a-chart.html#one-choice-that-matters",
-    "title": "What a chart can tell me",
-    "section": "One choice that matters",
-    "text": "One choice that matters\nIn a comparison of income and life expectancy, a logarithmic income axis changes the spacing of the values. That can help reveal patterns that are difficult to see when a few large values stretch the scale."
-  },
-  {
-    "objectID": "posts/learning-from-a-chart.html#what-i-still-need-to-ask",
-    "href": "posts/learning-from-a-chart.html#what-i-still-need-to-ask",
-    "title": "What a chart can tell me",
-    "section": "What I still need to ask",
-    "text": "What I still need to ask\nA visible association does not explain why the pattern exists. Before moving from description to explanation, I need to think about the research question, the data, and possible alternative explanations.\nMy next step is to describe the plot in one careful sentence, then write down a question it cannot answer.\nBack to all posts"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
+    "objectID": "website.html",
+    "href": "website.html",
     "title": "Home",
     "section": "",
-    "text": "STUDENT / RESEARCHER / EXPLORER\n\n\nMaking sense of the social world.\nI’m an undergraduate at Loyola Marymount Univerty. My major is Politcial Science and I am interested in philantrophy, politics, and what we can learn from data. This website is a way to get to know me.\nTake a look at my resume Email me"
+    "text": "STUDENT / RESEARCHER / EXPLORER\n\n\nMaking sense of the social world.\nI’m an undergraduate interested in people, politics, and what we can learn from data. This is a place for my projects, the questions I’m working through, and a few notes from beyond the classroom.\nExplore my research Say hello"
   },
   {
-    "objectID": "index.html#questions-worth-asking",
-    "href": "index.html#questions-worth-asking",
+    "objectID": "website.html#questions-worth-asking",
+    "href": "website.html#questions-worth-asking",
     "title": "Home",
     "section": "Questions worth asking",
-    "text": "Questions worth asking\nHow do the places we live shape our opportunities? I’m passionate about broadening my horazion and learning about different cultures .\nAcademic interests & research"
+    "text": "Questions worth asking\nHow do the places we live shape our opportunities? I’m learning to turn broad questions into small, careful research projects.\nAcademic interests & research"
   },
   {
-    "objectID": "index.html#learning-by-noticing",
-    "href": "index.html#learning-by-noticing",
+    "objectID": "website.html#learning-by-noticing",
+    "href": "website.html#learning-by-noticing",
     "title": "Home",
     "section": "Learning by noticing",
-    "text": "Learning by noticing\nA new place, a good conversation, and new experiences are important parts of expanding yourself Read my latest notes"
+    "text": "Learning by noticing\nA new place, a good conversation, or a surprising chart can be the start of an idea. I keep those observations in my blog.\nRead my latest notes"
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Academic interests & research",
+    "section": "",
+    "text": "I’m interested in how people participate in public life, how communities differ, and how data can help us ask better questions about both.\n\nPolitical participation: Who gets involved, and what makes participation easier?\nCities and communities: How do local environments shape everyday choices?\nData and communication: How can a chart make a complex pattern easier to understand?"
+  },
+  {
+    "objectID": "research.html#what-im-curious-about",
+    "href": "research.html#what-im-curious-about",
+    "title": "Academic interests & research",
+    "section": "",
+    "text": "I’m interested in how people participate in public life, how communities differ, and how data can help us ask better questions about both.\n\nPolitical participation: Who gets involved, and what makes participation easier?\nCities and communities: How do local environments shape everyday choices?\nData and communication: How can a chart make a complex pattern easier to understand?"
+  },
+  {
+    "objectID": "research.html#a-project-im-developing",
+    "href": "research.html#a-project-im-developing",
+    "title": "Academic interests & research",
+    "section": "A project I’m developing",
+    "text": "A project I’m developing\n\nComparing life expectancy across countries\nCOURSE PROJECT · IN PROGRESS\nQuestion. How does life expectancy vary with income across countries in a given year?\nApproach. Use R to explore the historical Gapminder data and make a clearly labeled visualization.\nWhat I’m learning. Choosing the year, scale, and unit of analysis changes what readers can see. An association in a plot is a starting point for questions, not evidence of a causal effect.\nRead a reflection on this project\n\n\nGender and vocal delivery in congressional hearings\nPOLS 4130 FINAL PROJECT · IN PROGRESS\nQuestion. When members of Congress question a witness, do women and men differ in speech rate, pausing and pitch movement, and do hearing cameras frame them the same way?\nApproach. Use R to measure hearing audio (speech rate, pauses, pitch), Whisper transcripts (hedges and issue words) and video frames (face size), then compare legislators while holding party constant.\nWhat I’m learning. Every measure needs a check by eye or ear: transcripts, face boxes and pitch tracks all make mistakes that can drive a result.\nSee the project page and R code"
+  },
+  {
+    "objectID": "research.html#what-comes-next",
+    "href": "research.html#what-comes-next",
+    "title": "Academic interests & research",
+    "section": "What comes next",
+    "text": "What comes next\nI’d like to anaylze the tweets of our current president during his first term."
+  },
+  {
+    "objectID": "posts/hello-world.html",
+    "href": "posts/hello-world.html",
+    "title": "A place to keep my questions",
+    "section": "",
+    "text": "This website begins with a simple idea: make a little space for work that is still taking shape.\nNot every post needs to be a finished argument. I want to use this notebook to explain something I’ve learned, record a question that stayed with me, or connect an idea from class to something I noticed elsewhere."
+  },
+  {
+    "objectID": "posts/hello-world.html#what-ill-write-about",
+    "href": "posts/hello-world.html#what-ill-write-about",
+    "title": "A place to keep my questions",
+    "section": "What I’ll write about",
+    "text": "What I’ll write about\nI expect to share reflections on course projects, small discoveries while learning R, and observations from places I visit. Over time, these notes should show how my questions change."
+  },
+  {
+    "objectID": "posts/hello-world.html#a-question-to-start-with",
+    "href": "posts/hello-world.html#a-question-to-start-with",
+    "title": "A place to keep my questions",
+    "section": "A question to start with",
+    "text": "A question to start with\nWhat makes an explanation useful to someone who hasn’t taken the same class? That’s something I’d like to practice here.\nBack to all posts"
+  },
+  {
+    "objectID": "congress-voice/index.html",
+    "href": "congress-voice/index.html",
+    "title": "Do Women and Men in Congress Sound Different on Camera?",
+    "section": "",
+    "text": "NoteWork in progress\n\n\n\nThis page describes the design and the full R pipeline. Results will be added once every transcript and face box has been checked by hand.\nDownload the R script"
+  },
+  {
+    "objectID": "congress-voice/index.html#question",
+    "href": "congress-voice/index.html#question",
+    "title": "Do Women and Men in Congress Sound Different on Camera?",
+    "section": "Question",
+    "text": "Question\nWhen members of Congress question a witness, do women and men differ in speech rate, pausing and pitch movement? Does delivery shift with the issue being discussed? And do hearing cameras frame women and men the same way?"
+  },
+  {
+    "objectID": "congress-voice/index.html#expectations",
+    "href": "congress-voice/index.html#expectations",
+    "title": "Do Women and Men in Congress Sound Different on Camera?",
+    "section": "Expectations",
+    "text": "Expectations\n\nH1: Women pause less often and more briefly than men.\nH2: Women show less pitch variation than men.\nH3: The gender difference shrinks on issues coded as women’s issues (education, family).\nQ4 (exploratory): Are women and men shown in equally close shots?"
+  },
+  {
+    "objectID": "congress-voice/index.html#data",
+    "href": "congress-voice/index.html#data",
+    "title": "Do Women and Men in Congress Sound Different on Camera?",
+    "section": "Data",
+    "text": "Data\nI use hearings where women and men on the same committee question the same witness, so the room, microphones, cameras and topic stay constant. Each clip is 45–90 seconds of one legislator questioning a witness, cut to that legislator’s voice only, plus one still frame from the middle of the clip. Sources: committee YouTube channels and C-SPAN, with member details from congress.gov.\nPipeline: hearing video → clip (WAV) + mid-clip still → audio measures, Whisper transcript, face boxes → one row per clip → one row per legislator."
+  },
+  {
+    "objectID": "congress-voice/index.html#measures",
+    "href": "congress-voice/index.html#measures",
+    "title": "Do Women and Men in Congress Sound Different on Camera?",
+    "section": "Measures",
+    "text": "Measures\n\n\n\n\n\n\n\nMeasure\nHow it is computed\n\n\n\n\nSpeech rate\nWords ÷ clip minutes, pauses included\n\n\nPause time\nShare of the clip in gaps ≥ 0.3 s; mean gap length\n\n\nPitch variation\nSD of F0, in semitones from the speaker’s own median (octave errors removed)\n\n\nRelative pitch\nClip median F0 compared with the speaker’s usual pitch\n\n\nHedges\nmaybe, perhaps, I guess, kind of, sort of… per 100 words, not counting “what kind of”\n\n\nIssue words\nShort dictionary per issue, per 100 words, checked against the hearing’s coded issue\n\n\nFace size\nLegislator’s face box as % of the frame (checked by eye)\n\n\n\nPitch is measured against each person’s own voice, so natural voice differences don’t drive the results. Each legislator counts once: clips are averaged within each person before women and men are compared, and regressions hold party constant."
+  },
+  {
+    "objectID": "congress-voice/index.html#tools",
+    "href": "congress-voice/index.html#tools",
+    "title": "Do Women and Men in Congress Sound Different on Camera?",
+    "section": "Tools",
+    "text": "Tools\nR packages: tuneR and soundgen (audio), audio.whisper (speech-to-text), tidytext and stringr (text), magick and image.libfacedetection (images), dplyr, tidyr and ggplot2."
+  },
+  {
+    "objectID": "congress-voice/index.html#limits",
+    "href": "congress-voice/index.html#limits",
+    "title": "Do Women and Men in Congress Sound Different on Camera?",
+    "section": "Limits",
+    "text": "Limits\n\nA small, non-random sample: the patterns describe these hearings, not all of Congress.\nPause detection counts any silence.\nThe pitch tracker can jump an octave; those frames are dropped, and I report the share.\nLoudness and face size depend on each room’s microphones and camera setup.\nThe face detector misses some faces and makes false detections. There is one frame per clip, and framing reflects the camera operator, not the legislator.\nWhisper makes transcription errors; I report how many words I corrected by hand."
+  },
+  {
+    "objectID": "congress-voice/index.html#code",
+    "href": "congress-voice/index.html#code",
+    "title": "Do Women and Men in Congress Sound Different on Camera?",
+    "section": "Code",
+    "text": "Code\nThe full script is below. Run it one block at a time in RStudio.\n\n\nShow the full R script\n\n# POLS 4130 | FINAL PROJECT | GENDER AND VOCAL DELIVERY IN CONGRESSIONAL HEARINGS\n# Question: Do male and female members of Congress speak differently when they\n#           question witnesses, and does delivery change with the issue discussed?\n#           Do hearing cameras frame women and men the same way?\n# Data types: AUDIO (hearing clips) + TEXT (Whisper transcripts, hand-checked)\n#             + IMAGES (one still frame from the hearing video per clip).\n#\n# Folder layout (open this folder as an RStudio project, like Week12_R.Rproj):\n#   data/clips.csv                  one row per clip: who, what hearing, which file\n#   data/audio/*.wav                the clips: mono, 16 kHz, 16-bit WAV (see README)\n#   data/audio_trimmed/*.wav        created by P-2b: clips cut to the legislator only\n#   data/frames/*.jpg               one still frame per clip, from the hearing video\n#   data/frame_checks.csv           created by P-6b; you check each face box by eye\n#   data/transcripts_checked.csv    created by P-3; you correct it by listening\n#   outputs/                        tables and poster figures are saved here\n#   models/                         Whisper model (downloaded once)\n#\n# clips.csv columns: clip_id, speaker, gender (man/woman), party (D/R/I), issue_area\n#   (economy, health, security, education_family), hearing_title, hearing_date,\n#   audio_file, frame_file. OPTIONAL: keep_from_sec, keep_to_sec (see P-2b).\n#\n# Run one block at a time with Ctrl/Cmd + Enter, as in class.\n# Audio measurements reuse the Week 12 settings; image measurements reuse Week 11.\n#\n# One-time setup (uncomment if packages are missing):\n# install.packages(c(\"tuneR\", \"soundgen\", \"dplyr\", \"tidyr\", \"ggplot2\", \"tidytext\",\n#                    \"stringr\", \"htmltools\", \"base64enc\", \"magick\", \"image.libfacedetection\"))\n# install.packages(\"audio.whisper\", repos = c(\"https://community.r-multiverse.org\",\n#                                           \"https://cloud.r-project.org\"))\n\n\n# P-1 | PACKAGES AND FOLDERS ---------------------------------------------\nlibrary(tuneR)       # readWave(), extractWave(), writeWave()\nlibrary(soundgen)    # getRMS(), segment(), analyze()\nlibrary(dplyr)\nlibrary(tidyr)       # pivot_longer() / pivot_wider()\nlibrary(ggplot2)\nlibrary(tidytext)    # unnest_tokens()\nlibrary(stringr)     # str_to_lower(), str_count()\nlibrary(htmltools)\nlibrary(base64enc)\nlibrary(magick)                  # image_read(), image_scale(), image_draw()\nlibrary(image.libfacedetection)  # image_detect_faces()\ndir.create(\"outputs\", showWarnings = FALSE)\ndir.create(\"models\", showWarnings = FALSE)\ndir.create(\"data/audio_trimmed\", showWarnings = FALSE)\n\n\n# P-2 | LOAD THE CLIP LIST AND CHECK EVERY FILE ---------------------------\nclips &lt;- read.csv(\"data/clips.csv\")\nclips &lt;- clips |&gt; filter(audio_file != \"\")\n\nneeded_columns &lt;- c(\"clip_id\", \"speaker\", \"gender\", \"party\", \"issue_area\",\n                    \"hearing_title\", \"hearing_date\", \"audio_file\", \"frame_file\")\nsetdiff(needed_columns, names(clips))\n# EXPECT: character(0). Any name printed here is a column clips.csv still needs.\ncount(clips, gender)\ncount(clips, issue_area)\n# EXPECT: gender is only \"man\" or \"woman\" (any other spelling becomes NA in P-7).\n# issue_area is only economy, health, security, education_family (Figure 2 labels).\n\nmissing &lt;- clips |&gt; filter(!file.exists(audio_file) | !file.exists(frame_file))\nmissing |&gt; select(clip_id, audio_file, frame_file)\n# EXPECT: zero rows. Fix any path shown here before going on.\n\nclips$duration_sec &lt;- NA\nclips$samp_rate &lt;- NA\nfor (i in 1:nrow(clips)) {\n  recording &lt;- readWave(clips$audio_file[i])\n  clips$duration_sec[i] &lt;- length(recording@left) / recording@samp.rate\n  clips$samp_rate[i] &lt;- recording@samp.rate\n}\nclips |&gt; select(clip_id, speaker, gender, duration_sec, samp_rate)\n# Same formula as W12A-1: samples / samples per second = seconds.\n# EXPECT: samp_rate 16000 for every clip, durations between about 45 and 90 s.\n\n\n# P-2b | KEEP ONLY THE LEGISLATOR'S VOICE IN THE AUDIO ----------------------\n# Deleting a witness's words from the TRANSCRIPT is not enough: duration, pauses\n# and pitch are measured on the AUDIO. If a witness (or the chair) can be heard,\n# listen to the clip and write the legislator's start/end second in clips.csv:\n#   keep_from_sec = where the legislator starts (blank = 0)\n#   keep_to_sec   = where the legislator stops  (blank = end of clip)\n# Only clips with a value are cut; the originals in data/audio stay intact.\nif (!\"keep_from_sec\" %in% names(clips)) clips$keep_from_sec &lt;- NA\nif (!\"keep_to_sec\" %in% names(clips)) clips$keep_to_sec &lt;- NA\nclips$trimmed &lt;- FALSE\nfor (i in 1:nrow(clips)) {\n  if (!is.na(clips$keep_from_sec[i]) | !is.na(clips$keep_to_sec[i])) {\n    recording &lt;- readWave(clips$audio_file[i])\n    from_sec &lt;- ifelse(is.na(clips$keep_from_sec[i]), 0, clips$keep_from_sec[i])\n    to_sec &lt;- ifelse(is.na(clips$keep_to_sec[i]), clips$duration_sec[i], clips$keep_to_sec[i])\n    excerpt &lt;- extractWave(recording, from = from_sec, to = to_sec, xunit = \"time\")\n    new_file &lt;- file.path(\"data/audio_trimmed\", basename(clips$audio_file[i]))\n    writeWave(excerpt, new_file, extensible = FALSE)\n    clips$audio_file[i] &lt;- new_file\n    clips$duration_sec[i] &lt;- length(excerpt@left) / excerpt@samp.rate\n    clips$trimmed[i] &lt;- TRUE\n  }\n}\nclips |&gt; filter(trimmed) |&gt; select(clip_id, audio_file, duration_sec)\n# Same tools as W12A-2: extractWave() keeps the chosen seconds; writeWave() saves them.\n# From here on, every measure (and Whisper) uses the trimmed file.\n# If you trim AFTER P-3 has already run, the raw transcript still covers the full clip:\n# delete the cut words from transcripts_checked.csv so text and audio match.\n\nclips |&gt; group_by(gender) |&gt;\n  summarise(speakers = n_distinct(speaker), clips = n(),\n            total_minutes = sum(duration_sec) / 60)\n# Check the design is balanced before measuring anything.\n\n\n# P-3 | TRANSCRIBE EVERY CLIP WITH WHISPER (SLOW: RUN ONCE) ----------------\n# Raw machine output is saved, so you never need to rerun this block.\n# base.en is more accurate than the tiny.en model used in class; it is ~150 MB.\nif (!file.exists(\"outputs/transcripts_raw.csv\")) {\n  library(audio.whisper)\n  model &lt;- whisper(\"base.en\", model_dir = \"models\", use_gpu = FALSE)\n  raw &lt;- data.frame(clip_id = clips$clip_id, raw_transcript = NA)\n  for (i in 1:nrow(clips)) {\n    print(clips$clip_id[i])\n    result &lt;- predict(model, newdata = clips$audio_file[i], language = \"en\",\n                      n_threads = 2, trace = FALSE)\n    raw$raw_transcript[i] &lt;- trimws(paste(result$data$text, collapse = \" \"))\n  }\n  write.csv(raw, \"outputs/transcripts_raw.csv\", row.names = FALSE)\n}\nraw &lt;- read.csv(\"outputs/transcripts_raw.csv\")\n\n# Hand-check, as in W12B-4b. The first time, this writes a copy for you to correct.\nif (!file.exists(\"data/transcripts_checked.csv\")) {\n  checked &lt;- raw |&gt; mutate(transcript = raw_transcript, checked_by_ear = \"no\")\n  write.csv(checked, \"data/transcripts_checked.csv\", row.names = FALSE)\n  message(\"Now open data/transcripts_checked.csv. Play each clip (P-10 player),\",\n          \" fix the 'transcript' column, set checked_by_ear to yes, save, then continue.\")\n}\nchecked &lt;- read.csv(\"data/transcripts_checked.csv\")\ncount(checked, checked_by_ear)\n# EXPECT before analysis: every clip \"yes\".\n\n# HOW MANY WORDS DID YOU CORRECT? (the [N] on the poster's Limits)\nraw_words &lt;- raw |&gt; unnest_tokens(word, raw_transcript) |&gt; count(clip_id, word, name = \"n_raw\")\nchecked_words &lt;- checked |&gt; unnest_tokens(word, transcript) |&gt; count(clip_id, word, name = \"n_checked\")\ncorrections &lt;- full_join(raw_words, checked_words, by = c(\"clip_id\", \"word\")) |&gt;\n  mutate(across(c(n_raw, n_checked), ~ coalesce(.x, 0L))) |&gt;\n  group_by(clip_id) |&gt;\n  summarise(whisper_words = sum(n_raw), words_corrected = sum(pmax(n_raw - n_checked, 0)))\ncorrections |&gt; summarise(whisper_words = sum(whisper_words),\n                         words_corrected = sum(words_corrected),\n                         pct_corrected = 100 * words_corrected / whisper_words)\n# words_corrected = Whisper words you removed or replaced. If you deleted witness words\n# from a transcript (instead of trimming the audio in P-2b), they are counted here too.\n\n\n# P-4 | TEXT FEATURES: WORDS, ISSUE WORDS, HEDGES ---------------------------\nissue_dictionary &lt;- data.frame(\n  word = c(\"economy\", \"economic\", \"jobs\", \"inflation\", \"tax\", \"taxes\", \"wages\", \"prices\",\n           \"health\", \"healthcare\", \"medicare\", \"medicaid\", \"insurance\", \"hospital\", \"hospitals\", \"drug\", \"drugs\",\n           \"defense\", \"military\", \"security\", \"war\", \"troops\", \"border\", \"terrorism\",\n           \"school\", \"schools\", \"education\", \"students\", \"children\", \"child\", \"childcare\", \"families\"),\n  issue = c(rep(\"economy\", 8), rep(\"health\", 9), rep(\"security\", 7), rep(\"education_family\", 8)))\n\n# Hedges are counted as PHRASES on the full text, so \"kind of\" / \"sort of\" count\n# but \"what kind of ...\" (a question, very common in hearings) does not.\nhedge_pattern &lt;- \"\\\\b(maybe|perhaps|possibly|probably|seems|i guess|i suppose|somewhat|sort of|kind of)\\\\b\"\nnot_hedge_pattern &lt;- \"\\\\b(what|which|this|that|these|those|any|some|every|the|a|one|same|other) (kind|sort) of\\\\b\"\n# Short, transparent lists, like issue_words in W12B-4b. Edit them for your hearings,\n# and report the final lists on the poster.\n\nhedge_counts &lt;- checked |&gt;\n  mutate(text = str_to_lower(transcript),\n         hedges = pmax(str_count(text, hedge_pattern) - str_count(text, not_hedge_pattern), 0)) |&gt;\n  select(clip_id, hedges)\n\ntokens &lt;- checked |&gt; select(clip_id, transcript) |&gt; unnest_tokens(word, transcript)\ntext_features &lt;- tokens |&gt;\n  group_by(clip_id) |&gt;\n  summarise(word_count = n(),\n            issue_words = sum(word %in% issue_dictionary$word))\nissue_counts &lt;- tokens |&gt;\n  inner_join(issue_dictionary, by = \"word\") |&gt;\n  count(clip_id, issue) |&gt;\n  pivot_wider(names_from = issue, values_from = n, values_fill = 0, names_prefix = \"words_\")\ntext_features &lt;- text_features |&gt;\n  left_join(issue_counts, by = \"clip_id\") |&gt;\n  left_join(hedge_counts, by = \"clip_id\")\nfor (column in paste0(\"words_\", unique(issue_dictionary$issue))) {\n  if (!column %in% names(text_features)) text_features[[column]] &lt;- 0L\n}\n# The loop adds a 0 column for any issue whose words never appear in any clip.\ntext_features &lt;- text_features |&gt;\n  mutate(across(starts_with(\"words_\"), ~ coalesce(.x, 0L)),\n         hedges_per_100 = 100 * hedges / word_count,\n         issue_words_per_100 = 100 * issue_words / word_count)\ntext_features\n\n# DOES THE DICTIONARY AGREE WITH YOUR HEARING CODING?\nissue_check &lt;- clips |&gt; select(clip_id, issue_area) |&gt;\n  left_join(text_features, by = \"clip_id\") |&gt;\n  group_by(issue_area) |&gt;\n  summarise(clips = n(), across(starts_with(\"words_\"), ~ mean(100 * .x / word_count)))\nissue_check\n# Issue words per 100 words, by the issue_area you coded for each hearing.\n# EXPECT: each row's largest value is in its own column (economy hearings -&gt; words_economy).\n# If not, check the coding or the word lists. \"security\" also matches \"Social Security\";\n# \"drug\" also matches drug enforcement: read a few matches before trusting a column.\n\n\n# P-5 | TIMING: PAUSES (SAME SETTINGS AS W12A-6) ----------------------------\ntiming &lt;- data.frame()\nfor (i in 1:nrow(clips)) {\n  clip_file &lt;- clips$audio_file[i]\n  print(clips$clip_id[i])\n  rms_result &lt;- getRMS(clip_file, windowLength = 50, step = 50, normalize = FALSE)\n  segments &lt;- segment(clip_file, input = \"env\", shortestPause = 300,\n                      shortestSyl = 100, propNoise = 0.1, SNR = 6,\n                      reverb_pars = NULL, plot = FALSE)\n  pauses &lt;- segments$syllables |&gt; filter(syllable &gt; 1, pauseLen &gt;= 300)\n  one_clip &lt;- data.frame(clip_id = clips$clip_id[i],\n                         rms_mean = mean(rms_result$detailed) / 32768,\n                         n_pauses = nrow(pauses),\n                         pause_pct = 100 * sum(pauses$pauseLen) / 1000 / clips$duration_sec[i],\n                         mean_pause_sec = mean(pauses$pauseLen) / 1000)\n  timing &lt;- bind_rows(timing, one_clip)\n}\ntiming\n# rms_mean is kept as a recording-level CHECK only and is not analyzed: it depends on\n# each hearing's microphone and level, so it is not comparable across hearings.\n# mean_pause_sec is NaN when a clip has no pause &gt;= 0.3 s: listen to that clip.\n\n\n# P-6 | PITCH: TYPICAL PITCH AND PITCH VARIATION, RELATIVE TO EACH SPEAKER --\n# 70-400 Hz covers typical adult male and female speaking voices.\npitch_frames &lt;- data.frame()\nfor (i in 1:nrow(clips)) {\n  print(clips$clip_id[i])\n  acoustics &lt;- analyze(clips$audio_file[i], pitchFloor = 70, pitchCeiling = 400,\n                       priorMean = NA, pitchMethods = \"autocor\",\n                       nFormants = 0, loudness = NULL, roughness = NULL,\n                       novelty = NULL, plot = FALSE)\n  voice &lt;- acoustics$detailed |&gt;\n    transmute(clip_id = clips$clip_id[i], speaker = clips$speaker[i], pitch_hz = pitch) |&gt;\n    filter(!is.na(pitch_hz))\n  pitch_frames &lt;- bind_rows(pitch_frames, voice)\n}\n# Men's voices are lower than women's for physical reasons, so raw Hz would just\n# show sex differences in anatomy. Semitones (st) RELATIVE to each speaker's own\n# median put everyone on the same scale: +2 st = two piano keys above their usual pitch.\nspeaker_baseline &lt;- pitch_frames |&gt; group_by(speaker) |&gt;\n  summarise(speaker_median_hz = median(pitch_hz))\npitch_frames &lt;- pitch_frames |&gt;\n  left_join(speaker_baseline, by = \"speaker\") |&gt;\n  mutate(st = 12 * log2(pitch_hz / speaker_median_hz))\n\n# OCTAVE ERRORS: the tracker sometimes jumps to half or double the true pitch,\n# i.e. about 12 st away. One such frame inflates an SD a lot, so frames more than\n# one octave from the speaker's own median are dropped. Report the share dropped.\noctave_check &lt;- pitch_frames |&gt;\n  summarise(frames = n(), dropped = sum(abs(st) &gt; 12), pct_dropped = 100 * dropped / frames)\noctave_check\npitch_frames &lt;- pitch_frames |&gt; filter(abs(st) &lt;= 12)\n\nvoice_results &lt;- pitch_frames |&gt;\n  group_by(clip_id) |&gt;\n  summarise(pitch_median_hz = median(pitch_hz),\n            pitch_rel_st = median(st),          # this clip vs. the speaker's usual pitch\n            pitch_spread_st = sd(st),           # how much pitch moves: expressiveness\n            pitch_iqr_st = IQR(st),             # robustness check for pitch_spread_st\n            voiced_frames = n())\nvoice_results\n# pitch_rel_st compares one person's clips with each other (e.g. by issue).\n# pitch_spread_st is comparable ACROSS people because it is in semitones.\n# If pitch_spread_st and pitch_iqr_st tell different stories, say so on the poster.\n\n\n# P-6b | IMAGES: FACE SIZE, POSITION AND BRIGHTNESS IN EACH FRAME (WEEK 11) ---\n# Each clip has ONE still frame, taken from the hearing video at the middle of the clip.\n# Same steps as W11A-6 and W11B-6: 640-pixel copy, face boxes, largest box, gray mean.\nimage_results &lt;- data.frame()\nfor (i in 1:nrow(clips)) {\n  picture &lt;- image_scale(image_read(clips$frame_file[i]), \"640x640&gt;\")\n  faces &lt;- image_detect_faces(picture)\n  image_size &lt;- image_info(picture)\n  boxes &lt;- mutate(faces$detections, area = width * height,\n                  face_pct = 100 * area / (image_size$width * image_size$height),\n                  center_x = (x + width / 2) / image_size$width)\n  largest &lt;- slice_max(boxes, area, n = 1, with_ties = FALSE)\n  gray_pixels &lt;- image_data(image_convert(picture, colorspace = \"gray\"), channels = \"gray\")\n  one_frame &lt;- data.frame(clip_id = clips$clip_id[i],\n                          detected_faces = faces$nr,\n                          largest_face_pct = first(largest$face_pct),\n                          largest_x = first(largest$center_x),\n                          largest_share = first(largest$area) / sum(boxes$area),\n                          brightness = mean(as.integer(gray_pixels)) / 255)\n  image_results &lt;- bind_rows(image_results, one_frame)\n}\nimage_results &lt;- mutate(image_results,\n  position = cut(largest_x, breaks = c(0, 1/3, 2/3, 1), labels = c(\"left\", \"center\", \"right\")))\nimage_results\n# NA face size = no face detected (W11A-6). largest_share = 1 when only one box.\n# Brightness depends on each committee room's lighting, so treat it as a check, not a result.\n\n# CHECK BY EYE, as in W11B-5: the largest box is the face NEAREST the camera,\n# which may be the witness, a staffer, or a false positive (the W11 \"sleeve\").\nif (!file.exists(\"data/frame_checks.csv\")) {\n  write.csv(data.frame(clip_id = clips$clip_id, largest_is_speaker = \"\"),\n            \"data/frame_checks.csv\", row.names = FALSE)\n  message(\"Open data/frame_checks.csv. For each clip, run the viewer below and write\",\n          \" yes or no in largest_is_speaker: is the red box the legislator's face?\")\n}\nview_id &lt;- clips$clip_id[1]   # change to each clip_id in turn\npicture &lt;- image_scale(image_read(clips$frame_file[clips$clip_id == view_id]), \"640x640&gt;\")\nlargest &lt;- image_detect_faces(picture)$detections |&gt; mutate(area = width * height) |&gt;\n  slice_max(area, n = 1, with_ties = FALSE)\nmarked_picture &lt;- image_draw(picture)\nwith(largest, rect(x, y, x + width, y + height, border = \"red\", lwd = 4))\ndev.off()\nplot(marked_picture)\ntitle(main = paste(view_id, \"| is the red box the legislator?\"))\n# No red box = no face detected: write no.\n\nframe_checks &lt;- read.csv(\"data/frame_checks.csv\")\ncount(frame_checks, largest_is_speaker)\n# EXPECT before analysis: every clip yes or no. Face size is analyzed ONLY for \"yes\":\n# that is the camera's framing of the legislator, not of whoever is nearest.\nimage_results &lt;- image_results |&gt;\n  left_join(frame_checks, by = \"clip_id\") |&gt;\n  mutate(speaker_face_pct = ifelse(largest_is_speaker %in% \"yes\", largest_face_pct, NA))\n\n\n# P-7 | ONE ROW PER CLIP: THE RESEARCH TABLE ------------------------------\nresearch &lt;- clips |&gt;\n  left_join(text_features, by = \"clip_id\") |&gt;\n  left_join(timing, by = \"clip_id\") |&gt;\n  left_join(voice_results, by = \"clip_id\") |&gt;\n  left_join(image_results, by = \"clip_id\") |&gt;\n  left_join(checked |&gt; select(clip_id, transcript), by = \"clip_id\") |&gt;\n  mutate(words_per_min = word_count / (duration_sec / 60),\n         gender = factor(gender, levels = c(\"man\", \"woman\")))\nresearch |&gt; select(clip_id, speaker, gender, issue_area, words_per_min, pause_pct,\n                   mean_pause_sec, pitch_spread_st, pitch_rel_st, hedges_per_100,\n                   speaker_face_pct, position)\nwrite.csv(research, \"outputs/research_data.csv\", row.names = FALSE)\n# EXPECT: one row per clip, no NA in gender or the measure columns. An NA in\n# mean_pause_sec means no pause &gt;= 0.3 s was found: listen to that clip.\n\n\n# P-8 | COMPARE WOMEN AND MEN: EACH PERSON COUNTS ONCE ---------------------\n# Clips are nested in speakers. Average within each person first, then compare groups,\n# so a legislator with three clips does not count three times.\nspeakers &lt;- research |&gt;\n  group_by(speaker, gender, party) |&gt;\n  summarise(clips = n(),\n            words_per_min = mean(words_per_min), pause_pct = mean(pause_pct),\n            mean_pause_sec = mean(mean_pause_sec, na.rm = TRUE),\n            pitch_spread_st = mean(pitch_spread_st),\n            pitch_iqr_st = mean(pitch_iqr_st),\n            hedges_per_100 = mean(hedges_per_100),\n            frames_checked = sum(largest_is_speaker %in% \"yes\"),\n            face_pct = mean(speaker_face_pct, na.rm = TRUE),\n            centered = mean(position[largest_is_speaker %in% \"yes\"] == \"center\"),\n            .groups = \"drop\") |&gt;\n  mutate(mean_pause_sec = ifelse(is.nan(mean_pause_sec), NA, mean_pause_sec),\n         face_pct = ifelse(frames_checked == 0, NA, face_pct),\n         centered = ifelse(frames_checked == 0, NA, centered))\ngender_summary &lt;- speakers |&gt;\n  group_by(gender) |&gt;\n  summarise(speakers = n(), clips = sum(clips),\n            mean_wpm = mean(words_per_min), sd_wpm = sd(words_per_min),\n            mean_pause_pct = mean(pause_pct),\n            mean_pause_sec = mean(mean_pause_sec, na.rm = TRUE),\n            mean_pitch_spread_st = mean(pitch_spread_st),\n            mean_pitch_iqr_st = mean(pitch_iqr_st),\n            mean_hedges_per_100 = mean(hedges_per_100),\n            speakers_with_frame = sum(!is.na(face_pct)),\n            mean_face_pct = mean(face_pct, na.rm = TRUE),\n            share_centered = mean(centered, na.rm = TRUE))\ngender_summary\n# na.rm = TRUE: one speaker with no detected pause no longer turns a group mean into NaN.\n# speakers_with_frame: legislators with at least one checked frame. Report it next to\n# mean_face_pct, because face size is only available for those people.\n\n# POSTER FIGURE 1: one dot per legislator, four delivery measures.\nfig1_data &lt;- speakers |&gt;\n  pivot_longer(c(words_per_min, pause_pct, mean_pause_sec, pitch_spread_st),\n               names_to = \"measure\", values_to = \"value\") |&gt;\n  filter(!is.na(value)) |&gt;\n  mutate(measure = recode(measure,\n    words_per_min = \"Speech rate (words/min)\", pause_pct = \"Pause time (% of clip)\",\n    mean_pause_sec = \"Mean pause (s)\", pitch_spread_st = \"Pitch variation (semitones)\"))\nfig1 &lt;- ggplot(fig1_data, aes(gender, value)) +\n  geom_boxplot(fill = \"grey90\", outlier.shape = NA, width = 0.5) +\n  geom_point(aes(color = party), position = position_jitter(width = 0.1, seed = 4130),\n             size = 2.5, alpha = 0.8) +\n  facet_wrap(~ measure, scales = \"free_y\") +\n  scale_color_manual(values = c(D = \"#2166ac\", R = \"#b2182b\", I = \"grey40\")) +\n  labs(x = NULL, y = NULL, color = \"Party\") +   # the poster heading carries the title\n  theme_minimal(base_size = 20)\nfig1\nggsave(\"outputs/fig1_delivery_by_gender.png\", fig1, width = 9, height = 6.2, dpi = 300)\n\n\n# P-9 | DOES DELIVERY CHANGE WITH THE ISSUE? ------------------------------\nissue_labels &lt;- function(x) recode(x, economy = \"Economy\",\n                                   education_family = \"Education\\n& family\",\n                                   health = \"Health\", security = \"Security\")\n# recode() leaves any other issue name unchanged, so no label goes blank.\n\n# Relative pitch only means something for people heard on 2+ issues: a legislator\n# whose clips are all on one issue sits near 0 there by construction.\nmulti_issue &lt;- research |&gt; group_by(speaker) |&gt;\n  summarise(issues = n_distinct(issue_area)) |&gt; filter(issues &gt;= 2)\nspeaker_issue &lt;- research |&gt;\n  filter(speaker %in% multi_issue$speaker) |&gt;\n  group_by(speaker, gender, party, issue_area) |&gt;\n  summarise(clips = n(), pitch_rel_st = mean(pitch_rel_st),\n            words_per_min = mean(words_per_min), pause_pct = mean(pause_pct),\n            .groups = \"drop\")\nissue_summary &lt;- speaker_issue |&gt;\n  group_by(issue_area, gender) |&gt;\n  summarise(speakers = n(), clips = sum(clips),\n            mean_pitch_rel_st = mean(pitch_rel_st),\n            mean_wpm = mean(words_per_min), mean_pause_pct = mean(pause_pct),\n            .groups = \"drop\")\nnrow(multi_issue)\nissue_summary\n# One value per legislator per issue (each person counts once per issue), only for the\n# nrow(multi_issue) legislators heard on 2+ issues. Report that number with Figure 2.\n# pitch_rel_st &gt; 0: the person speaks higher than their own usual pitch on this issue.\n\n# POSTER FIGURE 2: relative pitch by issue area.\nfig2 &lt;- ggplot(speaker_issue, aes(issue_area, pitch_rel_st, color = gender)) +\n  geom_hline(yintercept = 0, linetype = 2, color = \"grey50\") +\n  geom_point(position = position_dodge(width = 0.5), size = 2.5, alpha = 0.8) +\n  stat_summary(fun = mean, geom = \"crossbar\", width = 0.4,\n               position = position_dodge(width = 0.5)) +\n  scale_color_manual(values = c(man = \"#5e3c99\", woman = \"#e66101\")) +\n  labs(x = NULL, y = \"Semitones vs. own median\", color = NULL) +\n  scale_x_discrete(labels = issue_labels) +\n  theme_minimal(base_size = 20)\nfig2\nggsave(\"outputs/fig2_pitch_by_issue.png\", fig2, width = 9, height = 4.4, dpi = 300)\n\n# H3: DOES THE GENDER DIFFERENCE SHRINK ON EDUCATION/FAMILY?\n# Speaker level within each issue, then women's mean minus men's mean per issue.\nissue_gaps &lt;- research |&gt;\n  group_by(issue_area, speaker, gender) |&gt;\n  summarise(pause_pct = mean(pause_pct),\n            mean_pause_sec = mean(mean_pause_sec, na.rm = TRUE),\n            pitch_spread_st = mean(pitch_spread_st), .groups = \"drop\") |&gt;\n  group_by(issue_area, gender) |&gt;\n  summarise(speakers = n(), pause_pct = mean(pause_pct),\n            mean_pause_sec = mean(mean_pause_sec, na.rm = TRUE),\n            pitch_spread_st = mean(pitch_spread_st), .groups = \"drop\") |&gt;\n  pivot_wider(names_from = gender,\n              values_from = c(speakers, pause_pct, mean_pause_sec, pitch_spread_st)) |&gt;\n  mutate(gap_pause_pct = pause_pct_woman - pause_pct_man,\n         gap_mean_pause_sec = mean_pause_sec_woman - mean_pause_sec_man,\n         gap_pitch_spread_st = pitch_spread_st_woman - pitch_spread_st_man,\n         womens_issue = issue_area == \"education_family\")\nissue_gaps |&gt; select(issue_area, womens_issue, speakers_man, speakers_woman,\n                     gap_pause_pct, gap_mean_pause_sec, gap_pitch_spread_st)\n# H3 expects the gaps to be closer to 0 on education_family than on the other issues.\n# Each issue has few speakers per gender: describe the pattern; don't test it.\n\n\n# P-9b | CAMERA FRAMING: HOW CLOSE IS THE SHOT? -----------------------------\nframing_data &lt;- filter(speakers, !is.na(face_pct))\n# POSTER FIGURE 3: one dot per legislator; face size = their face box as % of the frame.\nfig3 &lt;- ggplot(framing_data, aes(gender, face_pct)) +\n  geom_boxplot(fill = \"grey90\", outlier.shape = NA, width = 0.5) +\n  geom_point(aes(color = party), position = position_jitter(width = 0.1, seed = 4130),\n             size = 3, alpha = 0.8) +\n  scale_color_manual(values = c(D = \"#2166ac\", R = \"#b2182b\", I = \"grey40\")) +\n  coord_flip() +\n  labs(x = NULL, y = \"Legislator's face box (% of frame)\", color = \"Party\") +\n  theme_minimal(base_size = 20)\nfig3\nggsave(\"outputs/fig3_framing_by_gender.png\", fig3, width = 9, height = 3.2, dpi = 300)\n# Larger = tighter close-up. This describes the CAMERA operator's choices (C-SPAN or the\n# committee), not the legislator's behaviour. Show one example frame on the poster.\n\n\n# P-10 | LISTEN: CONNECT THE NUMBERS TO THE VOICES --------------------------\nfastest &lt;- research |&gt; slice_max(words_per_min, n = 1, with_ties = FALSE)\nslowest &lt;- research |&gt; slice_min(words_per_min, n = 1, with_ties = FALSE)\nhtml_print(tagList(\n  tags$h3(paste0(\"Fastest: \", fastest$speaker, \" (\", round(fastest$words_per_min), \" words/min)\")),\n  tags$p(fastest$transcript),\n  tags$audio(controls = NA, src = dataURI(file = fastest$audio_file, mime = \"audio/wav\")),\n  tags$h3(paste0(\"Slowest: \", slowest$speaker, \" (\", round(slowest$words_per_min), \" words/min)\")),\n  tags$p(slowest$transcript),\n  tags$audio(controls = NA, src = dataURI(file = slowest$audio_file, mime = \"audio/wav\"))\n))\n# Use these two as the \"hear the difference\" examples on the poster (QR code to clips).\n# To hear any clip while checking transcripts or choosing keep_from/keep_to seconds:\n# html_print(tags$audio(controls = NA, src = dataURI(file = \"data/audio/c01.wav\", mime = \"audio/wav\")))\n\n\n# P-11 | REGRESSION: GENDER DIFFERENCE, HOLDING PARTY CONSTANT ---------------\n# Speaker level (one row per legislator), as in W11B-9: lm() expresses a mean difference.\n# One model per outcome, the same formula each time; the loop collects the results.\n# H1 -&gt; pause_pct and mean_pause_sec; H2 -&gt; pitch_spread_st; Q4 -&gt; face_pct.\noutcomes &lt;- c(\"words_per_min\", \"pause_pct\", \"mean_pause_sec\", \"pitch_spread_st\",\n              \"hedges_per_100\", \"face_pct\")\nmodel_table &lt;- data.frame()\nfor (outcome in outcomes) {\n  model &lt;- lm(as.formula(paste(outcome, \"~ gender + party\")), data = speakers)\n  one_model &lt;- data.frame(outcome = outcome, term = names(coef(model)),\n                          estimate = coef(model), conf.low = confint(model)[, 1],\n                          conf.high = confint(model)[, 2], n = nobs(model))\n  model_table &lt;- bind_rows(model_table, one_model)\n}\nrownames(model_table) &lt;- NULL\nmodel_table |&gt; filter(term == \"genderwoman\")\n# genderwoman = women's mean minus men's mean, among legislators of the same party.\n# lm() drops legislators with NA (no checked frame, no detected pause), so n varies.\n# With ~30 people, intervals will be wide: report them, and describe, don't overclaim.\n# These are associations in the hearings we chose, not effects of gender in general.\n\n\n# P-12 | SAVE EVERYTHING FOR THE POSTER -----------------------------------\nwrite.csv(speakers, \"outputs/speaker_summary.csv\", row.names = FALSE)\nwrite.csv(gender_summary, \"outputs/gender_summary.csv\", row.names = FALSE)\nwrite.csv(issue_summary, \"outputs/issue_summary.csv\", row.names = FALSE)\nwrite.csv(issue_gaps, \"outputs/issue_gaps.csv\", row.names = FALSE)\nwrite.csv(issue_check, \"outputs/issue_dictionary_check.csv\", row.names = FALSE)\nwrite.csv(model_table, \"outputs/model_table.csv\", row.names = FALSE)\nwrite.csv(corrections, \"outputs/transcript_corrections.csv\", row.names = FALSE)\nwrite.csv(octave_check, \"outputs/pitch_octave_check.csv\", row.names = FALSE)\n# Example frame for the poster: the checked frame with the tightest close-up, box drawn.\nexample &lt;- research |&gt; filter(largest_is_speaker %in% \"yes\") |&gt;\n  slice_max(largest_face_pct, n = 1, with_ties = FALSE)\npicture &lt;- image_scale(image_read(example$frame_file), \"640x640&gt;\")\nlargest &lt;- image_detect_faces(picture)$detections |&gt; mutate(area = width * height) |&gt;\n  slice_max(area, n = 1, with_ties = FALSE)\nmarked_picture &lt;- image_draw(picture)\nabline(v = c(1/3, 2/3) * image_info(picture)$width, col = \"white\", lty = 2, lwd = 3)\nwith(largest, rect(x, y, x + width, y + height, border = \"red\", lwd = 4))\ndev.off()\nimage_write(marked_picture, \"outputs/example_frame.jpg\")\nwriteLines(paste0(example$speaker, \", \", example$hearing_title, \" (\", example$hearing_date,\n                  \"). Face box = \", round(example$largest_face_pct, 1), \"% of frame.\"),\n           \"outputs/example_frame_caption.txt\")\n# Poster checklist: question, how clips were chosen (table of hearings), Figure 1,\n# Figure 2 (with the number of multi-issue legislators), issue_gaps for H3,\n# model_table rows for genderwoman, two clips to hear, word lists, limits:\n# - transcription errors: words_corrected from transcript_corrections.csv\n# - pause detection counts silence from any source; clips trimmed to the legislator (P-2b)\n# - pitch tracking can jump an octave: pct_dropped from pitch_octave_check.csv\n# - RMS and face size depend on each room's microphones and camera setup\n# - small, non-random sample of hearings and legislators\n# - face detector misses and false positives; one frame per clip; framing reflects the\n#   camera operator, not the legislator\n\nBack to Research"
   },
   {
     "objectID": "blog.html",
@@ -98,74 +168,46 @@
     "text": "Let’s connect\nI’m happy to talk about projects, internships, and opportunities to learn.\nEmail me"
   },
   {
-    "objectID": "posts/hello-world.html",
-    "href": "posts/hello-world.html",
-    "title": "A place to keep my questions",
-    "section": "",
-    "text": "This website begins with a simple idea: make a little space for work that is still taking shape.\nNot every post needs to be a finished argument. I want to use this notebook to explain something I’ve learned, record a question that stayed with me, or connect an idea from class to something I noticed elsewhere."
-  },
-  {
-    "objectID": "posts/hello-world.html#what-ill-write-about",
-    "href": "posts/hello-world.html#what-ill-write-about",
-    "title": "A place to keep my questions",
-    "section": "What I’ll write about",
-    "text": "What I’ll write about\nI expect to share reflections on course projects, small discoveries while learning R, and observations from places I visit. Over time, these notes should show how my questions change."
-  },
-  {
-    "objectID": "posts/hello-world.html#a-question-to-start-with",
-    "href": "posts/hello-world.html#a-question-to-start-with",
-    "title": "A place to keep my questions",
-    "section": "A question to start with",
-    "text": "A question to start with\nWhat makes an explanation useful to someone who hasn’t taken the same class? That’s something I’d like to practice here.\nBack to all posts"
-  },
-  {
-    "objectID": "research.html",
-    "href": "research.html",
-    "title": "Academic interests & research",
-    "section": "",
-    "text": "I’m interested in how people participate in public life, how communities differ, and how data can help us ask better questions about both.\n\nPolitical participation: Who gets involved, and what makes participation easier?\nCities and communities: How do local environments shape everyday choices?\nData and communication: How can a chart make a complex pattern easier to understand?"
-  },
-  {
-    "objectID": "research.html#what-im-curious-about",
-    "href": "research.html#what-im-curious-about",
-    "title": "Academic interests & research",
-    "section": "",
-    "text": "I’m interested in how people participate in public life, how communities differ, and how data can help us ask better questions about both.\n\nPolitical participation: Who gets involved, and what makes participation easier?\nCities and communities: How do local environments shape everyday choices?\nData and communication: How can a chart make a complex pattern easier to understand?"
-  },
-  {
-    "objectID": "research.html#a-project-im-developing",
-    "href": "research.html#a-project-im-developing",
-    "title": "Academic interests & research",
-    "section": "A project I’m developing",
-    "text": "A project I’m developing\n\nComparing life expectancy across countries\nCOURSE PROJECT · IN PROGRESS\nQuestion. How does life expectancy vary with income across countries in a given year?\nApproach. Use R to explore the historical Gapminder data and make a clearly labeled visualization.\nWhat I’m learning. Choosing the year, scale, and unit of analysis changes what readers can see. An association in a plot is a starting point for questions, not evidence of a causal effect.\nRead a reflection on this project"
-  },
-  {
-    "objectID": "research.html#what-comes-next",
-    "href": "research.html#what-comes-next",
-    "title": "Academic interests & research",
-    "section": "What comes next",
-    "text": "What comes next\nI’d like to anaylze the tweets of our current president during his first term."
-  },
-  {
-    "objectID": "website.html",
-    "href": "website.html",
+    "objectID": "index.html",
+    "href": "index.html",
     "title": "Home",
     "section": "",
-    "text": "STUDENT / RESEARCHER / EXPLORER\n\n\nMaking sense of the social world.\nI’m an undergraduate interested in people, politics, and what we can learn from data. This is a place for my projects, the questions I’m working through, and a few notes from beyond the classroom.\nExplore my research Say hello"
+    "text": "STUDENT / RESEARCHER / EXPLORER\n\n\nMaking sense of the social world.\nI’m an undergraduate at Loyola Marymount Univerty. My major is Politcial Science and I am interested in philantrophy, politics, and what we can learn from data. This website is a way to get to know me.\nTake a look at my resume Email me"
   },
   {
-    "objectID": "website.html#questions-worth-asking",
-    "href": "website.html#questions-worth-asking",
+    "objectID": "index.html#questions-worth-asking",
+    "href": "index.html#questions-worth-asking",
     "title": "Home",
     "section": "Questions worth asking",
-    "text": "Questions worth asking\nHow do the places we live shape our opportunities? I’m learning to turn broad questions into small, careful research projects.\nAcademic interests & research"
+    "text": "Questions worth asking\nHow do the places we live shape our opportunities? I’m passionate about broadening my horazion and learning about different cultures .\nAcademic interests & research"
   },
   {
-    "objectID": "website.html#learning-by-noticing",
-    "href": "website.html#learning-by-noticing",
+    "objectID": "index.html#learning-by-noticing",
+    "href": "index.html#learning-by-noticing",
     "title": "Home",
     "section": "Learning by noticing",
-    "text": "Learning by noticing\nA new place, a good conversation, or a surprising chart can be the start of an idea. I keep those observations in my blog.\nRead my latest notes"
+    "text": "Learning by noticing\nA new place, a good conversation, and new experiences are important parts of expanding yourself Read my latest notes"
+  },
+  {
+    "objectID": "posts/learning-from-a-chart.html",
+    "href": "posts/learning-from-a-chart.html",
+    "title": "What a chart can tell me",
+    "section": "",
+    "text": "A chart makes some patterns easier to see, but it also reflects a series of choices. Which observations belong in the plot? What belongs on each axis? Which differences deserve attention?"
+  },
+  {
+    "objectID": "posts/learning-from-a-chart.html#one-choice-that-matters",
+    "href": "posts/learning-from-a-chart.html#one-choice-that-matters",
+    "title": "What a chart can tell me",
+    "section": "One choice that matters",
+    "text": "One choice that matters\nIn a comparison of income and life expectancy, a logarithmic income axis changes the spacing of the values. That can help reveal patterns that are difficult to see when a few large values stretch the scale."
+  },
+  {
+    "objectID": "posts/learning-from-a-chart.html#what-i-still-need-to-ask",
+    "href": "posts/learning-from-a-chart.html#what-i-still-need-to-ask",
+    "title": "What a chart can tell me",
+    "section": "What I still need to ask",
+    "text": "What I still need to ask\nA visible association does not explain why the pattern exists. Before moving from description to explanation, I need to think about the research question, the data, and possible alternative explanations.\nMy next step is to describe the plot in one careful sentence, then write down a question it cannot answer.\nBack to all posts"
   },
   {
     "objectID": "travel.html#europe",
@@ -173,5 +215,12 @@
     "title": "Travel & places",
     "section": "Europe",
     "text": "Europe\nFIELD NOTES / A DIFFERENT PACE\nI spent three years of my adolesent life living in different parts of europe.Those years shaped me to be the person I am today.\nFrom ages fifteen to sixteen I lived in a small town in switzerlannd called montreux. While living there I had the oppurtunity to embrace myself into their culture and learn French.from ages sixteen to eighteen I lived in mallorca Spain a beautiful island with its own unique history. I learned about the orgins of mallorca and how they became a part of spain. Since I already speak spanish I was truly able to connect with the people there."
+  },
+  {
+    "objectID": "travel.html#what-i-want-to-remember",
+    "href": "travel.html#what-i-want-to-remember",
+    "title": "Travel & places",
+    "section": "What I want to remember",
+    "text": "What I want to remember\n\nThe scenery and the cusine from each place.\nThe vast difference in culture from neighboring cities.\nI would like to spend one more week in each.\n\n\nMore observations on the blog"
   }
 ]
