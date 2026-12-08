@@ -23,6 +23,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -149,12 +184,26 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>What I’m learning.</strong> Choosing the year, scale, and unit of analysis changes what readers can see. An association in a plot is a starting point for questions, not evidence of a causal effect.</p>
 <p><a href="./posts/learning-from-a-chart.html">Read a reflection on this project</a></p>
 </section>
-<section id="gender-and-vocal-delivery-in-congressional-hearings" class="level3">
-<h3 data-anchor-id="gender-and-vocal-delivery-in-congressional-hearings">Gender and vocal delivery in congressional hearings</h3>
-<p><span class="project-label">POLS 4130 FINAL PROJECT · IN PROGRESS</span></p>
-<p><strong>Question.</strong> When members of Congress question a witness, do women and men differ in speech rate, pausing and pitch movement, and do hearing cameras frame them the same way?</p>
-<p><strong>Approach.</strong> Use R to measure hearing audio (speech rate, pauses, pitch), Whisper transcripts (hedges and issue words) and video frames (face size), then compare legislators while holding party constant.</p>
-<p><strong>What I’m learning.</strong> Every measure needs a check by eye or ear: transcripts, face boxes and pitch tracks all make mistakes that can drive a result.</p>
+</section>
+<section id="final-project" class="level2">
+<h2 data-anchor-id="final-project">Final project: gender and vocal delivery in congressional hearings</h2>
+<p><span class="project-label">POLS 4130 FINAL PROJECT · FALL 2026 · RESULTS IN PROGRESS</span></p>
+<p>When members of Congress question a witness, do women and men sound different, and does the hearing camera show them differently? I measure hearing audio, Whisper transcripts and video frames in R. Every number on the poster comes straight from the code.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Results in progress
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Highlighted boxes on the poster, the figures and the audio clips fill in once every clip has been measured, every transcript checked by ear and every face box checked by eye.</p>
+</div>
+</div>
+<section id="poster" class="level3">
+<h3 data-anchor-id="poster">Poster</h3>
 <div class="poster-frame" style="position:relative;width:100%;aspect-ratio:1648/1248;overflow:hidden;border:1px solid #d9d6e0;border-radius:8px;margin:0.5rem 0 1rem;">
 <iframe src="congress-voice/poster.html" title="Project poster: gender and vocal delivery in congressional hearings" scrolling="no" style="position:absolute;top:0;left:0;width:1648px;height:1248px;border:0;transform-origin:0 0;"></iframe>
 </div>
@@ -170,7 +219,712 @@ ul.task-list li input[type="checkbox"] {
   fit();
 })();
 </script>
-<p><a href="./congress-voice/index.html">See the project page, R code and full project</a></p>
+<p><a href="congress-voice/poster.html" class="btn btn-primary" target="_blank">Open the poster full size</a> <a href="congress-voice/Congress_Voice_Project.R" class="btn btn-outline-primary" download="Congress_Voice_Project.R">Download the R script</a> <a href="congress-voice/Congress_Voice_Project.zip" class="btn btn-outline-primary" download="Congress_Voice_Project.zip">Download the full project</a></p>
+</section>
+<section id="results-and-audio" class="level3">
+<h3 data-anchor-id="results-and-audio">Results and audio</h3>
+<div id="cv-results">
+  <p id="cv-results-empty" class="text-muted"><em>Figures, the example frame and the audio clips appear here once the clips have been measured.</em></p>
+  <figure class="cv-item figure" data-src="congress-voice/outputs/fig1_delivery_by_gender.png" hidden="">
+    <img alt="Figure 1: speech rate, pause time, mean pause and pitch variation for each legislator, women vs. men" style="width:100%" class="figure-img">
+    <figcaption><strong>Figure 1. Delivery by gender.</strong> Each dot is one legislator, averaged over their clips.</figcaption>
+  </figure>
+  <figure class="cv-item figure" data-src="congress-voice/outputs/fig2_pitch_by_issue.png" hidden="">
+    <img alt="Figure 2: pitch relative to each legislator's own median, by issue area and gender" style="width:100%" class="figure-img">
+    <figcaption><strong>Figure 2. Delivery by issue.</strong> Each dot is one legislator on one issue (legislators heard on 2+ issues). Above 0 = higher than their usual pitch.</figcaption>
+  </figure>
+  <figure class="cv-item figure" data-src="congress-voice/outputs/fig3_framing_by_gender.png" hidden="">
+    <img alt="Figure 3: legislator's face box as a percentage of the frame, women vs. men" style="width:100%" class="figure-img">
+    <figcaption><strong>Figure 3. Camera framing.</strong> Each dot is one legislator; only frames checked by eye.</figcaption>
+  </figure>
+  <figure class="cv-item figure" data-src="congress-voice/outputs/example_frame.jpg" data-caption="congress-voice/outputs/example_frame_caption.txt" hidden="">
+    <img alt="Example hearing frame with the legislator's face box in red and the thirds of the frame dashed" style="width:100%;max-width:640px" class="figure-img">
+    <figcaption><strong>Example frame.</strong> <span class="cv-caption"></span> Red = largest face box; dashed = thirds of the frame.</figcaption>
+  </figure>
+  <div class="cv-item" data-src="congress-voice/outputs/listen_fastest.wav" data-caption="congress-voice/outputs/listen_fastest.txt" data-kind="audio" hidden="">
+    <h4>Hear the difference: fastest speaker</h4>
+    <p class="cv-caption"></p>
+    <audio controls="" preload="none" style="width:100%"></audio>
+  </div>
+  <div class="cv-item" data-src="congress-voice/outputs/listen_slowest.wav" data-caption="congress-voice/outputs/listen_slowest.txt" data-kind="audio" hidden="">
+    <h4>Hear the difference: slowest speaker</h4>
+    <p class="cv-caption"></p>
+    <audio controls="" preload="none" style="width:100%"></audio>
+  </div>
+</div>
+<script>
+(function () {
+  var items = document.querySelectorAll('#cv-results .cv-item');
+  var shown = 0;
+  items.forEach(function (item) {
+    var src = item.getAttribute('data-src');
+    fetch(src, { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) return;
+      var media = item.querySelector(item.getAttribute('data-kind') === 'audio' ? 'audio' : 'img');
+      media.src = src;
+      item.hidden = false;
+      shown++;
+      document.getElementById('cv-results-empty').hidden = true;
+      var cap = item.getAttribute('data-caption');
+      if (cap) fetch(cap).then(function (c) { return c.ok ? c.text() : ''; })
+        .then(function (t) { item.querySelector('.cv-caption').textContent = t.trim(); });
+    }).catch(function () {});
+  });
+})();
+</script>
+</section>
+<section id="question" class="level3">
+<h3 data-anchor-id="question">Question</h3>
+<p>When members of Congress question a witness, do women and men differ in speech rate, pausing and pitch movement? Does delivery shift with the issue being discussed? And do hearing cameras frame women and men the same way?</p>
+</section>
+<section id="expectations" class="level3">
+<h3 data-anchor-id="expectations">Expectations</h3>
+<ol type="1">
+<li><strong>H1:</strong> Women pause less often and more briefly than men.</li>
+<li><strong>H2:</strong> Women show less pitch variation than men.</li>
+<li><strong>H3:</strong> The gender difference shrinks on issues coded as women’s issues (education, family).</li>
+<li><strong>Q4 (exploratory):</strong> Are women and men shown in equally close shots?</li>
+</ol>
+</section>
+<section id="data" class="level3">
+<h3 data-anchor-id="data">Data</h3>
+<p>I use hearings where women and men on the same committee question the same witness, so the room, microphones, cameras and topic stay constant. Each clip is 45–90 seconds of one legislator questioning a witness, cut to that legislator’s voice only, plus one still frame from the middle of the clip. Sources: committee YouTube channels and C-SPAN, with member details from congress.gov.</p>
+<p><strong>Pipeline:</strong> hearing video → clip (WAV) + mid-clip still → audio measures, Whisper transcript, face boxes → one row per clip → one row per legislator → poster, rendered straight from the saved results so every number comes from the code.</p>
+</section>
+<section id="measures" class="level3">
+<h3 data-anchor-id="measures">Measures</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>How it is computed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Speech rate</td>
+<td>Words ÷ clip minutes, pauses included</td>
+</tr>
+<tr class="even">
+<td>Pause time</td>
+<td>Share of the clip in gaps ≥ 0.3 s; mean gap length</td>
+</tr>
+<tr class="odd">
+<td>Pitch variation</td>
+<td>SD of F0, in semitones from the speaker’s own median (octave errors removed)</td>
+</tr>
+<tr class="even">
+<td>Relative pitch</td>
+<td>Clip median F0 compared with the speaker’s usual pitch</td>
+</tr>
+<tr class="odd">
+<td>Hedges</td>
+<td><em>maybe, perhaps, I guess, kind of, sort of</em>… per 100 words, not counting “what kind of”</td>
+</tr>
+<tr class="even">
+<td>Issue words</td>
+<td>Short dictionary per issue, per 100 words, checked against the hearing’s coded issue</td>
+</tr>
+<tr class="odd">
+<td>Face size</td>
+<td>Legislator’s face box as % of the frame (checked by eye)</td>
+</tr>
+</tbody>
+</table>
+<p>Pitch is measured against each person’s own voice, so natural voice differences don’t drive the results. Each legislator counts once: clips are averaged within each person before women and men are compared, and regressions hold party constant.</p>
+</section>
+<section id="tools" class="level3">
+<h3 data-anchor-id="tools">Tools</h3>
+<p>R packages: <code>tuneR</code> and <code>soundgen</code> (audio), <code>audio.whisper</code> (speech-to-text), <code>tidytext</code> and <code>stringr</code> (text), <code>magick</code> and <code>image.libfacedetection</code> (images), <code>dplyr</code>, <code>tidyr</code> and <code>ggplot2</code>.</p>
+</section>
+<section id="limits" class="level3">
+<h3 data-anchor-id="limits">Limits</h3>
+<ul>
+<li>A small, non-random sample: the patterns describe these hearings, not all of Congress.</li>
+<li>Pause detection counts any silence.</li>
+<li>The pitch tracker can jump an octave; those frames are dropped, and I report the share.</li>
+<li>Loudness and face size depend on each room’s microphones and camera setup.</li>
+<li>The face detector misses some faces and makes false detections. There is one frame per clip, and framing reflects the camera operator, not the legislator.</li>
+<li>Whisper makes transcription errors; I report how many words I corrected by hand.</li>
+</ul>
+</section>
+<section id="code" class="level3">
+<h3 data-anchor-id="code">Code</h3>
+<p>The full script is below. Run it one block at a time in RStudio.</p>
+<details>
+<summary>
+Show the full R script
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># POLS 4130 | FINAL PROJECT | GENDER AND VOCAL DELIVERY IN CONGRESSIONAL HEARINGS</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Question: Do male and female members of Congress speak differently when they</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#           question witnesses, and does delivery change with the issue discussed?</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#           Do hearing cameras frame women and men the same way?</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Data types: AUDIO (hearing clips) + TEXT (Whisper transcripts, hand-checked)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#             + IMAGES (one still frame from the hearing video per clip).</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Folder layout (open this folder as an RStudio project, like Week12_R.Rproj):</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#   data/clips.csv                  one row per clip: who, what hearing, which file</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">#   data/audio/*.wav                the clips: mono, 16 kHz, 16-bit WAV (see README)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#   data/audio_trimmed/*.wav        created by P-2b: clips cut to the legislator only</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">#   data/frames/*.jpg               one still frame per clip, from the hearing video</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#   data/frame_checks.csv           created by P-6b; you check each face box by eye</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">#   data/transcripts_checked.csv    created by P-3; you correct it by listening</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#   outputs/                        tables and poster figures are saved here</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#   models/                         Whisper model (downloaded once)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># clips.csv columns: clip_id, speaker, gender (man/woman), party (D/R/I), issue_area</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">#   (economy, health, security, education_family), hearing_title, hearing_date,</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#   audio_file, frame_file. OPTIONAL: keep_from_sec, keep_to_sec (see P-2b).</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Run one block at a time with Ctrl/Cmd + Enter, as in class.</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Audio measurements reuse the Week 12 settings; image measurements reuse Week 11.</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># One-time setup (uncomment if packages are missing):</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages(c("tuneR", "soundgen", "dplyr", "tidyr", "ggplot2", "tidytext",</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co">#                    "stringr", "htmltools", "base64enc", "magick", "image.libfacedetection"))</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("audio.whisper", repos = c("https://community.r-multiverse.org",</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="co">#                                           "https://cloud.r-project.org"))</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># P-1 | PACKAGES AND FOLDERS ---------------------------------------------</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tuneR)       <span class="co"># readWave(), extractWave(), writeWave()</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(soundgen)    <span class="co"># getRMS(), segment(), analyze()</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)       <span class="co"># pivot_longer() / pivot_wider()</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidytext)    <span class="co"># unnest_tokens()</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stringr)     <span class="co"># str_to_lower(), str_count()</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(base64enc)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(magick)                  <span class="co"># image_read(), image_scale(), image_draw()</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(image.libfacedetection)  <span class="co"># image_detect_faces()</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"outputs"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"models"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"data/audio_trimmed"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="co"># P-2 | LOAD THE CLIP LIST AND CHECK EVERY FILE ---------------------------</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>clips <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/clips.csv"</span>)</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>clips <span class="ot">&lt;-</span> clips <span class="sc">|&gt;</span> <span class="fu">filter</span>(audio_file <span class="sc">!=</span> <span class="st">""</span>)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>needed_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"clip_id"</span>, <span class="st">"speaker"</span>, <span class="st">"gender"</span>, <span class="st">"party"</span>, <span class="st">"issue_area"</span>,</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"hearing_title"</span>, <span class="st">"hearing_date"</span>, <span class="st">"audio_file"</span>, <span class="st">"frame_file"</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="fu">setdiff</span>(needed_columns, <span class="fu">names</span>(clips))</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="co"># EXPECT: character(0). Any name printed here is a column clips.csv still needs.</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(clips, gender)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(clips, issue_area)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="co"># EXPECT: gender is only "man" or "woman" (any other spelling becomes NA in P-7).</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="co"># issue_area is only economy, health, security, education_family (Figure 2 labels).</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>missing <span class="ot">&lt;-</span> clips <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">file.exists</span>(audio_file) <span class="sc">|</span> <span class="sc">!</span><span class="fu">file.exists</span>(frame_file))</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>missing <span class="sc">|&gt;</span> <span class="fu">select</span>(clip_id, audio_file, frame_file)</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="co"># EXPECT: zero rows. Fix any path shown here before going on.</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>clips<span class="sc">$</span>duration_sec <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>clips<span class="sc">$</span>samp_rate <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(clips)) {</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>  recording <span class="ot">&lt;-</span> <span class="fu">readWave</span>(clips<span class="sc">$</span>audio_file[i])</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>  clips<span class="sc">$</span>duration_sec[i] <span class="ot">&lt;-</span> <span class="fu">length</span>(recording<span class="sc">@</span>left) <span class="sc">/</span> recording<span class="sc">@</span>samp.rate</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>  clips<span class="sc">$</span>samp_rate[i] <span class="ot">&lt;-</span> recording<span class="sc">@</span>samp.rate</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>clips <span class="sc">|&gt;</span> <span class="fu">select</span>(clip_id, speaker, gender, duration_sec, samp_rate)</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="co"># Same formula as W12A-1: samples / samples per second = seconds.</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="co"># EXPECT: samp_rate 16000 for every clip, durations between about 45 and 90 s.</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="co"># P-2b | KEEP ONLY THE LEGISLATOR'S VOICE IN THE AUDIO ----------------------</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="co"># Deleting a witness's words from the TRANSCRIPT is not enough: duration, pauses</span></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="co"># and pitch are measured on the AUDIO. If a witness (or the chair) can be heard,</span></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="co"># listen to the clip and write the legislator's start/end second in clips.csv:</span></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="co">#   keep_from_sec = where the legislator starts (blank = 0)</span></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="co">#   keep_to_sec   = where the legislator stops  (blank = end of clip)</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a><span class="co"># Only clips with a value are cut; the originals in data/audio stay intact.</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="st">"keep_from_sec"</span> <span class="sc">%in%</span> <span class="fu">names</span>(clips)) clips<span class="sc">$</span>keep_from_sec <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="st">"keep_to_sec"</span> <span class="sc">%in%</span> <span class="fu">names</span>(clips)) clips<span class="sc">$</span>keep_to_sec <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>clips<span class="sc">$</span>trimmed <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(clips)) {</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.na</span>(clips<span class="sc">$</span>keep_from_sec[i]) <span class="sc">|</span> <span class="sc">!</span><span class="fu">is.na</span>(clips<span class="sc">$</span>keep_to_sec[i])) {</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>    recording <span class="ot">&lt;-</span> <span class="fu">readWave</span>(clips<span class="sc">$</span>audio_file[i])</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>    from_sec <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(clips<span class="sc">$</span>keep_from_sec[i]), <span class="dv">0</span>, clips<span class="sc">$</span>keep_from_sec[i])</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>    to_sec <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(clips<span class="sc">$</span>keep_to_sec[i]), clips<span class="sc">$</span>duration_sec[i], clips<span class="sc">$</span>keep_to_sec[i])</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>    excerpt <span class="ot">&lt;-</span> <span class="fu">extractWave</span>(recording, <span class="at">from =</span> from_sec, <span class="at">to =</span> to_sec, <span class="at">xunit =</span> <span class="st">"time"</span>)</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>    new_file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"data/audio_trimmed"</span>, <span class="fu">basename</span>(clips<span class="sc">$</span>audio_file[i]))</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>    <span class="fu">writeWave</span>(excerpt, new_file, <span class="at">extensible =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>    clips<span class="sc">$</span>audio_file[i] <span class="ot">&lt;-</span> new_file</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>    clips<span class="sc">$</span>duration_sec[i] <span class="ot">&lt;-</span> <span class="fu">length</span>(excerpt<span class="sc">@</span>left) <span class="sc">/</span> excerpt<span class="sc">@</span>samp.rate</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>    clips<span class="sc">$</span>trimmed[i] <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>clips <span class="sc">|&gt;</span> <span class="fu">filter</span>(trimmed) <span class="sc">|&gt;</span> <span class="fu">select</span>(clip_id, audio_file, duration_sec)</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="co"># Same tools as W12A-2: extractWave() keeps the chosen seconds; writeWave() saves them.</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="co"># From here on, every measure (and Whisper) uses the trimmed file.</span></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a><span class="co"># If you trim AFTER P-3 has already run, the raw transcript still covers the full clip:</span></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="co"># delete the cut words from transcripts_checked.csv so text and audio match.</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>clips <span class="sc">|&gt;</span> <span class="fu">group_by</span>(gender) <span class="sc">|&gt;</span></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">speakers =</span> <span class="fu">n_distinct</span>(speaker), <span class="at">clips =</span> <span class="fu">n</span>(),</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>            <span class="at">total_minutes =</span> <span class="fu">sum</span>(duration_sec) <span class="sc">/</span> <span class="dv">60</span>)</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the design is balanced before measuring anything.</span></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="co"># P-3 | TRANSCRIBE EVERY CLIP WITH WHISPER (SLOW: RUN ONCE) ----------------</span></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a><span class="co"># Raw machine output is saved, so you never need to rerun this block.</span></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a><span class="co"># base.en is more accurate than the tiny.en model used in class; it is ~150 MB.</span></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">"outputs/transcripts_raw.csv"</span>)) {</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(audio.whisper)</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>  model <span class="ot">&lt;-</span> <span class="fu">whisper</span>(<span class="st">"base.en"</span>, <span class="at">model_dir =</span> <span class="st">"models"</span>, <span class="at">use_gpu =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>  raw <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">clip_id =</span> clips<span class="sc">$</span>clip_id, <span class="at">raw_transcript =</span> <span class="cn">NA</span>)</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(clips)) {</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(clips<span class="sc">$</span>clip_id[i])</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>    result <span class="ot">&lt;-</span> <span class="fu">predict</span>(model, <span class="at">newdata =</span> clips<span class="sc">$</span>audio_file[i], <span class="at">language =</span> <span class="st">"en"</span>,</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>                      <span class="at">n_threads =</span> <span class="dv">2</span>, <span class="at">trace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>    raw<span class="sc">$</span>raw_transcript[i] <span class="ot">&lt;-</span> <span class="fu">trimws</span>(<span class="fu">paste</span>(result<span class="sc">$</span>data<span class="sc">$</span>text, <span class="at">collapse =</span> <span class="st">" "</span>))</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write.csv</span>(raw, <span class="st">"outputs/transcripts_raw.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>raw <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"outputs/transcripts_raw.csv"</span>)</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a><span class="co"># Hand-check, as in W12B-4b. The first time, this writes a copy for you to correct.</span></span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">"data/transcripts_checked.csv"</span>)) {</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>  checked <span class="ot">&lt;-</span> raw <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">transcript =</span> raw_transcript, <span class="at">checked_by_ear =</span> <span class="st">"no"</span>)</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write.csv</span>(checked, <span class="st">"data/transcripts_checked.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">"Now open data/transcripts_checked.csv. Play each clip (P-10 player),"</span>,</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>          <span class="st">" fix the 'transcript' column, set checked_by_ear to yes, save, then continue."</span>)</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>checked <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/transcripts_checked.csv"</span>)</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(checked, checked_by_ear)</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a><span class="co"># EXPECT before analysis: every clip "yes".</span></span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a><span class="co"># HOW MANY WORDS DID YOU CORRECT? (the [N] on the poster's Limits)</span></span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>raw_words <span class="ot">&lt;-</span> raw <span class="sc">|&gt;</span> <span class="fu">unnest_tokens</span>(word, raw_transcript) <span class="sc">|&gt;</span> <span class="fu">count</span>(clip_id, word, <span class="at">name =</span> <span class="st">"n_raw"</span>)</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>checked_words <span class="ot">&lt;-</span> checked <span class="sc">|&gt;</span> <span class="fu">unnest_tokens</span>(word, transcript) <span class="sc">|&gt;</span> <span class="fu">count</span>(clip_id, word, <span class="at">name =</span> <span class="st">"n_checked"</span>)</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>corrections <span class="ot">&lt;-</span> <span class="fu">full_join</span>(raw_words, checked_words, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"clip_id"</span>, <span class="st">"word"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(n_raw, n_checked), <span class="sc">~</span> <span class="fu">coalesce</span>(.x, <span class="dv">0</span>L))) <span class="sc">|&gt;</span></span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(clip_id) <span class="sc">|&gt;</span></span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">whisper_words =</span> <span class="fu">sum</span>(n_raw), <span class="at">words_corrected =</span> <span class="fu">sum</span>(<span class="fu">pmax</span>(n_raw <span class="sc">-</span> n_checked, <span class="dv">0</span>)))</span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>corrections <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">whisper_words =</span> <span class="fu">sum</span>(whisper_words),</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>                         <span class="at">words_corrected =</span> <span class="fu">sum</span>(words_corrected),</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>                         <span class="at">pct_corrected =</span> <span class="dv">100</span> <span class="sc">*</span> words_corrected <span class="sc">/</span> whisper_words)</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a><span class="co"># words_corrected = Whisper words you removed or replaced. If you deleted witness words</span></span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a><span class="co"># from a transcript (instead of trimming the audio in P-2b), they are counted here too.</span></span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a><span class="co"># P-4 | TEXT FEATURES: WORDS, ISSUE WORDS, HEDGES ---------------------------</span></span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>issue_dictionary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>  <span class="at">word =</span> <span class="fu">c</span>(<span class="st">"economy"</span>, <span class="st">"economic"</span>, <span class="st">"jobs"</span>, <span class="st">"inflation"</span>, <span class="st">"tax"</span>, <span class="st">"taxes"</span>, <span class="st">"wages"</span>, <span class="st">"prices"</span>,</span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>           <span class="st">"health"</span>, <span class="st">"healthcare"</span>, <span class="st">"medicare"</span>, <span class="st">"medicaid"</span>, <span class="st">"insurance"</span>, <span class="st">"hospital"</span>, <span class="st">"hospitals"</span>, <span class="st">"drug"</span>, <span class="st">"drugs"</span>,</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>           <span class="st">"defense"</span>, <span class="st">"military"</span>, <span class="st">"security"</span>, <span class="st">"war"</span>, <span class="st">"troops"</span>, <span class="st">"border"</span>, <span class="st">"terrorism"</span>,</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>           <span class="st">"school"</span>, <span class="st">"schools"</span>, <span class="st">"education"</span>, <span class="st">"students"</span>, <span class="st">"children"</span>, <span class="st">"child"</span>, <span class="st">"childcare"</span>, <span class="st">"families"</span>),</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>  <span class="at">issue =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"economy"</span>, <span class="dv">8</span>), <span class="fu">rep</span>(<span class="st">"health"</span>, <span class="dv">9</span>), <span class="fu">rep</span>(<span class="st">"security"</span>, <span class="dv">7</span>), <span class="fu">rep</span>(<span class="st">"education_family"</span>, <span class="dv">8</span>)))</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a><span class="co"># Hedges are counted as PHRASES on the full text, so "kind of" / "sort of" count</span></span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a><span class="co"># but "what kind of ..." (a question, very common in hearings) does not.</span></span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>hedge_pattern <span class="ot">&lt;-</span> <span class="st">"</span><span class="sc">\\</span><span class="st">b(maybe|perhaps|possibly|probably|seems|i guess|i suppose|somewhat|sort of|kind of)</span><span class="sc">\\</span><span class="st">b"</span></span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>not_hedge_pattern <span class="ot">&lt;-</span> <span class="st">"</span><span class="sc">\\</span><span class="st">b(what|which|this|that|these|those|any|some|every|the|a|one|same|other) (kind|sort) of</span><span class="sc">\\</span><span class="st">b"</span></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a><span class="co"># Short, transparent lists, like issue_words in W12B-4b. Edit them for your hearings,</span></span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a><span class="co"># and report the final lists on the poster.</span></span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>hedge_counts <span class="ot">&lt;-</span> checked <span class="sc">|&gt;</span></span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">text =</span> <span class="fu">str_to_lower</span>(transcript),</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>         <span class="at">hedges =</span> <span class="fu">pmax</span>(<span class="fu">str_count</span>(text, hedge_pattern) <span class="sc">-</span> <span class="fu">str_count</span>(text, not_hedge_pattern), <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(clip_id, hedges)</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>tokens <span class="ot">&lt;-</span> checked <span class="sc">|&gt;</span> <span class="fu">select</span>(clip_id, transcript) <span class="sc">|&gt;</span> <span class="fu">unnest_tokens</span>(word, transcript)</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>text_features <span class="ot">&lt;-</span> tokens <span class="sc">|&gt;</span></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(clip_id) <span class="sc">|&gt;</span></span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">word_count =</span> <span class="fu">n</span>(),</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>            <span class="at">issue_words =</span> <span class="fu">sum</span>(word <span class="sc">%in%</span> issue_dictionary<span class="sc">$</span>word))</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>issue_counts <span class="ot">&lt;-</span> tokens <span class="sc">|&gt;</span></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>  <span class="fu">inner_join</span>(issue_dictionary, <span class="at">by =</span> <span class="st">"word"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(clip_id, issue) <span class="sc">|&gt;</span></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> issue, <span class="at">values_from =</span> n, <span class="at">values_fill =</span> <span class="dv">0</span>, <span class="at">names_prefix =</span> <span class="st">"words_"</span>)</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>text_features <span class="ot">&lt;-</span> text_features <span class="sc">|&gt;</span></span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(issue_counts, <span class="at">by =</span> <span class="st">"clip_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(hedge_counts, <span class="at">by =</span> <span class="st">"clip_id"</span>)</span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (column <span class="cf">in</span> <span class="fu">paste0</span>(<span class="st">"words_"</span>, <span class="fu">unique</span>(issue_dictionary<span class="sc">$</span>issue))) {</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>column <span class="sc">%in%</span> <span class="fu">names</span>(text_features)) text_features[[column]] <span class="ot">&lt;-</span> <span class="dv">0</span>L</span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a><span class="co"># The loop adds a 0 column for any issue whose words never appear in any clip.</span></span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>text_features <span class="ot">&lt;-</span> text_features <span class="sc">|&gt;</span></span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"words_"</span>), <span class="sc">~</span> <span class="fu">coalesce</span>(.x, <span class="dv">0</span>L)),</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>         <span class="at">hedges_per_100 =</span> <span class="dv">100</span> <span class="sc">*</span> hedges <span class="sc">/</span> word_count,</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>         <span class="at">issue_words_per_100 =</span> <span class="dv">100</span> <span class="sc">*</span> issue_words <span class="sc">/</span> word_count)</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>text_features</span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a><span class="co"># DOES THE DICTIONARY AGREE WITH YOUR HEARING CODING?</span></span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>issue_check <span class="ot">&lt;-</span> clips <span class="sc">|&gt;</span> <span class="fu">select</span>(clip_id, issue_area) <span class="sc">|&gt;</span></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(text_features, <span class="at">by =</span> <span class="st">"clip_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(issue_area) <span class="sc">|&gt;</span></span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">clips =</span> <span class="fu">n</span>(), <span class="fu">across</span>(<span class="fu">starts_with</span>(<span class="st">"words_"</span>), <span class="sc">~</span> <span class="fu">mean</span>(<span class="dv">100</span> <span class="sc">*</span> .x <span class="sc">/</span> word_count)))</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>issue_check</span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a><span class="co"># Issue words per 100 words, by the issue_area you coded for each hearing.</span></span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a><span class="co"># EXPECT: each row's largest value is in its own column (economy hearings -&gt; words_economy).</span></span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a><span class="co"># If not, check the coding or the word lists. "security" also matches "Social Security";</span></span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a><span class="co"># "drug" also matches drug enforcement: read a few matches before trusting a column.</span></span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a><span class="co"># P-5 | TIMING: PAUSES (SAME SETTINGS AS W12A-6) ----------------------------</span></span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>timing <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(clips)) {</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>  clip_file <span class="ot">&lt;-</span> clips<span class="sc">$</span>audio_file[i]</span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(clips<span class="sc">$</span>clip_id[i])</span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>  rms_result <span class="ot">&lt;-</span> <span class="fu">getRMS</span>(clip_file, <span class="at">windowLength =</span> <span class="dv">50</span>, <span class="at">step =</span> <span class="dv">50</span>, <span class="at">normalize =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>  segments <span class="ot">&lt;-</span> <span class="fu">segment</span>(clip_file, <span class="at">input =</span> <span class="st">"env"</span>, <span class="at">shortestPause =</span> <span class="dv">300</span>,</span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>                      <span class="at">shortestSyl =</span> <span class="dv">100</span>, <span class="at">propNoise =</span> <span class="fl">0.1</span>, <span class="at">SNR =</span> <span class="dv">6</span>,</span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>                      <span class="at">reverb_pars =</span> <span class="cn">NULL</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>  pauses <span class="ot">&lt;-</span> segments<span class="sc">$</span>syllables <span class="sc">|&gt;</span> <span class="fu">filter</span>(syllable <span class="sc">&gt;</span> <span class="dv">1</span>, pauseLen <span class="sc">&gt;=</span> <span class="dv">300</span>)</span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>  one_clip <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">clip_id =</span> clips<span class="sc">$</span>clip_id[i],</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>                         <span class="at">rms_mean =</span> <span class="fu">mean</span>(rms_result<span class="sc">$</span>detailed) <span class="sc">/</span> <span class="dv">32768</span>,</span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>                         <span class="at">n_pauses =</span> <span class="fu">nrow</span>(pauses),</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>                         <span class="at">pause_pct =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(pauses<span class="sc">$</span>pauseLen) <span class="sc">/</span> <span class="dv">1000</span> <span class="sc">/</span> clips<span class="sc">$</span>duration_sec[i],</span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>                         <span class="at">mean_pause_sec =</span> <span class="fu">mean</span>(pauses<span class="sc">$</span>pauseLen) <span class="sc">/</span> <span class="dv">1000</span>)</span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>  timing <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(timing, one_clip)</span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>timing</span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a><span class="co"># rms_mean is kept as a recording-level CHECK only and is not analyzed: it depends on</span></span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a><span class="co"># each hearing's microphone and level, so it is not comparable across hearings.</span></span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a><span class="co"># mean_pause_sec is NaN when a clip has no pause &gt;= 0.3 s: listen to that clip.</span></span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a><span class="co"># P-6 | PITCH: TYPICAL PITCH AND PITCH VARIATION, RELATIVE TO EACH SPEAKER --</span></span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a><span class="co"># 70-400 Hz covers typical adult male and female speaking voices.</span></span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>pitch_frames <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(clips)) {</span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(clips<span class="sc">$</span>clip_id[i])</span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>  acoustics <span class="ot">&lt;-</span> <span class="fu">analyze</span>(clips<span class="sc">$</span>audio_file[i], <span class="at">pitchFloor =</span> <span class="dv">70</span>, <span class="at">pitchCeiling =</span> <span class="dv">400</span>,</span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a>                       <span class="at">priorMean =</span> <span class="cn">NA</span>, <span class="at">pitchMethods =</span> <span class="st">"autocor"</span>,</span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>                       <span class="at">nFormants =</span> <span class="dv">0</span>, <span class="at">loudness =</span> <span class="cn">NULL</span>, <span class="at">roughness =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>                       <span class="at">novelty =</span> <span class="cn">NULL</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>  voice <span class="ot">&lt;-</span> acoustics<span class="sc">$</span>detailed <span class="sc">|&gt;</span></span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(<span class="at">clip_id =</span> clips<span class="sc">$</span>clip_id[i], <span class="at">speaker =</span> clips<span class="sc">$</span>speaker[i], <span class="at">pitch_hz =</span> pitch) <span class="sc">|&gt;</span></span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(pitch_hz))</span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a>  pitch_frames <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(pitch_frames, voice)</span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a><span class="co"># Men's voices are lower than women's for physical reasons, so raw Hz would just</span></span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a><span class="co"># show sex differences in anatomy. Semitones (st) RELATIVE to each speaker's own</span></span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a><span class="co"># median put everyone on the same scale: +2 st = two piano keys above their usual pitch.</span></span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a>speaker_baseline <span class="ot">&lt;-</span> pitch_frames <span class="sc">|&gt;</span> <span class="fu">group_by</span>(speaker) <span class="sc">|&gt;</span></span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">speaker_median_hz =</span> <span class="fu">median</span>(pitch_hz))</span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a>pitch_frames <span class="ot">&lt;-</span> pitch_frames <span class="sc">|&gt;</span></span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(speaker_baseline, <span class="at">by =</span> <span class="st">"speaker"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">st =</span> <span class="dv">12</span> <span class="sc">*</span> <span class="fu">log2</span>(pitch_hz <span class="sc">/</span> speaker_median_hz))</span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a><span class="co"># OCTAVE ERRORS: the tracker sometimes jumps to half or double the true pitch,</span></span>
+<span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a><span class="co"># i.e. about 12 st away. One such frame inflates an SD a lot, so frames more than</span></span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a><span class="co"># one octave from the speaker's own median are dropped. Report the share dropped.</span></span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a>octave_check <span class="ot">&lt;-</span> pitch_frames <span class="sc">|&gt;</span></span>
+<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">frames =</span> <span class="fu">n</span>(), <span class="at">dropped =</span> <span class="fu">sum</span>(<span class="fu">abs</span>(st) <span class="sc">&gt;</span> <span class="dv">12</span>), <span class="at">pct_dropped =</span> <span class="dv">100</span> <span class="sc">*</span> dropped <span class="sc">/</span> frames)</span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a>octave_check</span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a>pitch_frames <span class="ot">&lt;-</span> pitch_frames <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="fu">abs</span>(st) <span class="sc">&lt;=</span> <span class="dv">12</span>)</span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a>voice_results <span class="ot">&lt;-</span> pitch_frames <span class="sc">|&gt;</span></span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(clip_id) <span class="sc">|&gt;</span></span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pitch_median_hz =</span> <span class="fu">median</span>(pitch_hz),</span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a>            <span class="at">pitch_rel_st =</span> <span class="fu">median</span>(st),          <span class="co"># this clip vs. the speaker's usual pitch</span></span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a>            <span class="at">pitch_spread_st =</span> <span class="fu">sd</span>(st),           <span class="co"># how much pitch moves: expressiveness</span></span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a>            <span class="at">pitch_iqr_st =</span> <span class="fu">IQR</span>(st),             <span class="co"># robustness check for pitch_spread_st</span></span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a>            <span class="at">voiced_frames =</span> <span class="fu">n</span>())</span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a>voice_results</span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a><span class="co"># pitch_rel_st compares one person's clips with each other (e.g. by issue).</span></span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a><span class="co"># pitch_spread_st is comparable ACROSS people because it is in semitones.</span></span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a><span class="co"># If pitch_spread_st and pitch_iqr_st tell different stories, say so on the poster.</span></span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a><span class="co"># P-6b | IMAGES: FACE SIZE, POSITION AND BRIGHTNESS IN EACH FRAME (WEEK 11) ---</span></span>
+<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a><span class="co"># Each clip has ONE still frame, taken from the hearing video at the middle of the clip.</span></span>
+<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a><span class="co"># Same steps as W11A-6 and W11B-6: 640-pixel copy, face boxes, largest box, gray mean.</span></span>
+<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a>image_results <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
+<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(clips)) {</span>
+<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a>  picture <span class="ot">&lt;-</span> <span class="fu">image_scale</span>(<span class="fu">image_read</span>(clips<span class="sc">$</span>frame_file[i]), <span class="st">"640x640&gt;"</span>)</span>
+<span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a>  faces <span class="ot">&lt;-</span> <span class="fu">image_detect_faces</span>(picture)</span>
+<span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a>  image_size <span class="ot">&lt;-</span> <span class="fu">image_info</span>(picture)</span>
+<span id="cb1-284"><a href="#cb1-284" aria-hidden="true" tabindex="-1"></a>  boxes <span class="ot">&lt;-</span> <span class="fu">mutate</span>(faces<span class="sc">$</span>detections, <span class="at">area =</span> width <span class="sc">*</span> height,</span>
+<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a>                  <span class="at">face_pct =</span> <span class="dv">100</span> <span class="sc">*</span> area <span class="sc">/</span> (image_size<span class="sc">$</span>width <span class="sc">*</span> image_size<span class="sc">$</span>height),</span>
+<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a>                  <span class="at">center_x =</span> (x <span class="sc">+</span> width <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">/</span> image_size<span class="sc">$</span>width)</span>
+<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a>  largest <span class="ot">&lt;-</span> <span class="fu">slice_max</span>(boxes, area, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a>  gray_pixels <span class="ot">&lt;-</span> <span class="fu">image_data</span>(<span class="fu">image_convert</span>(picture, <span class="at">colorspace =</span> <span class="st">"gray"</span>), <span class="at">channels =</span> <span class="st">"gray"</span>)</span>
+<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a>  one_frame <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">clip_id =</span> clips<span class="sc">$</span>clip_id[i],</span>
+<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a>                          <span class="at">detected_faces =</span> faces<span class="sc">$</span>nr,</span>
+<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a>                          <span class="at">largest_face_pct =</span> <span class="fu">first</span>(largest<span class="sc">$</span>face_pct),</span>
+<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a>                          <span class="at">largest_x =</span> <span class="fu">first</span>(largest<span class="sc">$</span>center_x),</span>
+<span id="cb1-293"><a href="#cb1-293" aria-hidden="true" tabindex="-1"></a>                          <span class="at">largest_share =</span> <span class="fu">first</span>(largest<span class="sc">$</span>area) <span class="sc">/</span> <span class="fu">sum</span>(boxes<span class="sc">$</span>area),</span>
+<span id="cb1-294"><a href="#cb1-294" aria-hidden="true" tabindex="-1"></a>                          <span class="at">brightness =</span> <span class="fu">mean</span>(<span class="fu">as.integer</span>(gray_pixels)) <span class="sc">/</span> <span class="dv">255</span>)</span>
+<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a>  image_results <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(image_results, one_frame)</span>
+<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a>image_results <span class="ot">&lt;-</span> <span class="fu">mutate</span>(image_results,</span>
+<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a>  <span class="at">position =</span> <span class="fu">cut</span>(largest_x, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">2</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"center"</span>, <span class="st">"right"</span>)))</span>
+<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a>image_results</span>
+<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a><span class="co"># NA face size = no face detected (W11A-6). largest_share = 1 when only one box.</span></span>
+<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a><span class="co"># Brightness depends on each committee room's lighting, so treat it as a check, not a result.</span></span>
+<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a><span class="co"># CHECK BY EYE, as in W11B-5: the largest box is the face NEAREST the camera,</span></span>
+<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a><span class="co"># which may be the witness, a staffer, or a false positive (the W11 "sleeve").</span></span>
+<span id="cb1-305"><a href="#cb1-305" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">"data/frame_checks.csv"</span>)) {</span>
+<span id="cb1-306"><a href="#cb1-306" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write.csv</span>(<span class="fu">data.frame</span>(<span class="at">clip_id =</span> clips<span class="sc">$</span>clip_id, <span class="at">largest_is_speaker =</span> <span class="st">""</span>),</span>
+<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a>            <span class="st">"data/frame_checks.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">"Open data/frame_checks.csv. For each clip, run the viewer below and write"</span>,</span>
+<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a>          <span class="st">" yes or no in largest_is_speaker: is the red box the legislator's face?"</span>)</span>
+<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a>view_id <span class="ot">&lt;-</span> clips<span class="sc">$</span>clip_id[<span class="dv">1</span>]   <span class="co"># change to each clip_id in turn</span></span>
+<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a>picture <span class="ot">&lt;-</span> <span class="fu">image_scale</span>(<span class="fu">image_read</span>(clips<span class="sc">$</span>frame_file[clips<span class="sc">$</span>clip_id <span class="sc">==</span> view_id]), <span class="st">"640x640&gt;"</span>)</span>
+<span id="cb1-313"><a href="#cb1-313" aria-hidden="true" tabindex="-1"></a>largest <span class="ot">&lt;-</span> <span class="fu">image_detect_faces</span>(picture)<span class="sc">$</span>detections <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">area =</span> width <span class="sc">*</span> height) <span class="sc">|&gt;</span></span>
+<span id="cb1-314"><a href="#cb1-314" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(area, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a>marked_picture <span class="ot">&lt;-</span> <span class="fu">image_draw</span>(picture)</span>
+<span id="cb1-316"><a href="#cb1-316" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(largest, <span class="fu">rect</span>(x, y, x <span class="sc">+</span> width, y <span class="sc">+</span> height, <span class="at">border =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">4</span>))</span>
+<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span>
+<span id="cb1-318"><a href="#cb1-318" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(marked_picture)</span>
+<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span>(<span class="at">main =</span> <span class="fu">paste</span>(view_id, <span class="st">"| is the red box the legislator?"</span>))</span>
+<span id="cb1-320"><a href="#cb1-320" aria-hidden="true" tabindex="-1"></a><span class="co"># No red box = no face detected: write no.</span></span>
+<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a>frame_checks <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/frame_checks.csv"</span>)</span>
+<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(frame_checks, largest_is_speaker)</span>
+<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a><span class="co"># EXPECT before analysis: every clip yes or no. Face size is analyzed ONLY for "yes":</span></span>
+<span id="cb1-325"><a href="#cb1-325" aria-hidden="true" tabindex="-1"></a><span class="co"># that is the camera's framing of the legislator, not of whoever is nearest.</span></span>
+<span id="cb1-326"><a href="#cb1-326" aria-hidden="true" tabindex="-1"></a>image_results <span class="ot">&lt;-</span> image_results <span class="sc">|&gt;</span></span>
+<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(frame_checks, <span class="at">by =</span> <span class="st">"clip_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-328"><a href="#cb1-328" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">speaker_face_pct =</span> <span class="fu">ifelse</span>(largest_is_speaker <span class="sc">%in%</span> <span class="st">"yes"</span>, largest_face_pct, <span class="cn">NA</span>))</span>
+<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-330"><a href="#cb1-330" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-331"><a href="#cb1-331" aria-hidden="true" tabindex="-1"></a><span class="co"># P-7 | ONE ROW PER CLIP: THE RESEARCH TABLE ------------------------------</span></span>
+<span id="cb1-332"><a href="#cb1-332" aria-hidden="true" tabindex="-1"></a>research <span class="ot">&lt;-</span> clips <span class="sc">|&gt;</span></span>
+<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(text_features, <span class="at">by =</span> <span class="st">"clip_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-334"><a href="#cb1-334" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(timing, <span class="at">by =</span> <span class="st">"clip_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-335"><a href="#cb1-335" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(voice_results, <span class="at">by =</span> <span class="st">"clip_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-336"><a href="#cb1-336" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(image_results, <span class="at">by =</span> <span class="st">"clip_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(checked <span class="sc">|&gt;</span> <span class="fu">select</span>(clip_id, transcript), <span class="at">by =</span> <span class="st">"clip_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">words_per_min =</span> word_count <span class="sc">/</span> (duration_sec <span class="sc">/</span> <span class="dv">60</span>),</span>
+<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a>         <span class="at">gender =</span> <span class="fu">factor</span>(gender, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"man"</span>, <span class="st">"woman"</span>)))</span>
+<span id="cb1-340"><a href="#cb1-340" aria-hidden="true" tabindex="-1"></a>research <span class="sc">|&gt;</span> <span class="fu">select</span>(clip_id, speaker, gender, issue_area, words_per_min, pause_pct,</span>
+<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a>                   mean_pause_sec, pitch_spread_st, pitch_rel_st, hedges_per_100,</span>
+<span id="cb1-342"><a href="#cb1-342" aria-hidden="true" tabindex="-1"></a>                   speaker_face_pct, position)</span>
+<span id="cb1-343"><a href="#cb1-343" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(research, <span class="st">"outputs/research_data.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a><span class="co"># EXPECT: one row per clip, no NA in gender or the measure columns. An NA in</span></span>
+<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a><span class="co"># mean_pause_sec means no pause &gt;= 0.3 s was found: listen to that clip.</span></span>
+<span id="cb1-346"><a href="#cb1-346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-347"><a href="#cb1-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-348"><a href="#cb1-348" aria-hidden="true" tabindex="-1"></a><span class="co"># P-8 | COMPARE WOMEN AND MEN: EACH PERSON COUNTS ONCE ---------------------</span></span>
+<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a><span class="co"># Clips are nested in speakers. Average within each person first, then compare groups,</span></span>
+<span id="cb1-350"><a href="#cb1-350" aria-hidden="true" tabindex="-1"></a><span class="co"># so a legislator with three clips does not count three times.</span></span>
+<span id="cb1-351"><a href="#cb1-351" aria-hidden="true" tabindex="-1"></a>speakers <span class="ot">&lt;-</span> research <span class="sc">|&gt;</span></span>
+<span id="cb1-352"><a href="#cb1-352" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(speaker, gender, party) <span class="sc">|&gt;</span></span>
+<span id="cb1-353"><a href="#cb1-353" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">clips =</span> <span class="fu">n</span>(),</span>
+<span id="cb1-354"><a href="#cb1-354" aria-hidden="true" tabindex="-1"></a>            <span class="at">words_per_min =</span> <span class="fu">mean</span>(words_per_min), <span class="at">pause_pct =</span> <span class="fu">mean</span>(pause_pct),</span>
+<span id="cb1-355"><a href="#cb1-355" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_pause_sec =</span> <span class="fu">mean</span>(mean_pause_sec, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-356"><a href="#cb1-356" aria-hidden="true" tabindex="-1"></a>            <span class="at">pitch_spread_st =</span> <span class="fu">mean</span>(pitch_spread_st),</span>
+<span id="cb1-357"><a href="#cb1-357" aria-hidden="true" tabindex="-1"></a>            <span class="at">pitch_iqr_st =</span> <span class="fu">mean</span>(pitch_iqr_st),</span>
+<span id="cb1-358"><a href="#cb1-358" aria-hidden="true" tabindex="-1"></a>            <span class="at">hedges_per_100 =</span> <span class="fu">mean</span>(hedges_per_100),</span>
+<span id="cb1-359"><a href="#cb1-359" aria-hidden="true" tabindex="-1"></a>            <span class="at">frames_checked =</span> <span class="fu">sum</span>(largest_is_speaker <span class="sc">%in%</span> <span class="st">"yes"</span>),</span>
+<span id="cb1-360"><a href="#cb1-360" aria-hidden="true" tabindex="-1"></a>            <span class="at">face_pct =</span> <span class="fu">mean</span>(speaker_face_pct, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-361"><a href="#cb1-361" aria-hidden="true" tabindex="-1"></a>            <span class="at">centered =</span> <span class="fu">mean</span>(position[largest_is_speaker <span class="sc">%in%</span> <span class="st">"yes"</span>] <span class="sc">==</span> <span class="st">"center"</span>),</span>
+<span id="cb1-362"><a href="#cb1-362" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-363"><a href="#cb1-363" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">mean_pause_sec =</span> <span class="fu">ifelse</span>(<span class="fu">is.nan</span>(mean_pause_sec), <span class="cn">NA</span>, mean_pause_sec),</span>
+<span id="cb1-364"><a href="#cb1-364" aria-hidden="true" tabindex="-1"></a>         <span class="at">face_pct =</span> <span class="fu">ifelse</span>(frames_checked <span class="sc">==</span> <span class="dv">0</span>, <span class="cn">NA</span>, face_pct),</span>
+<span id="cb1-365"><a href="#cb1-365" aria-hidden="true" tabindex="-1"></a>         <span class="at">centered =</span> <span class="fu">ifelse</span>(frames_checked <span class="sc">==</span> <span class="dv">0</span>, <span class="cn">NA</span>, centered))</span>
+<span id="cb1-366"><a href="#cb1-366" aria-hidden="true" tabindex="-1"></a>gender_summary <span class="ot">&lt;-</span> speakers <span class="sc">|&gt;</span></span>
+<span id="cb1-367"><a href="#cb1-367" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(gender) <span class="sc">|&gt;</span></span>
+<span id="cb1-368"><a href="#cb1-368" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">speakers =</span> <span class="fu">n</span>(), <span class="at">clips =</span> <span class="fu">sum</span>(clips),</span>
+<span id="cb1-369"><a href="#cb1-369" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_wpm =</span> <span class="fu">mean</span>(words_per_min), <span class="at">sd_wpm =</span> <span class="fu">sd</span>(words_per_min),</span>
+<span id="cb1-370"><a href="#cb1-370" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_pause_pct =</span> <span class="fu">mean</span>(pause_pct),</span>
+<span id="cb1-371"><a href="#cb1-371" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_pause_sec =</span> <span class="fu">mean</span>(mean_pause_sec, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-372"><a href="#cb1-372" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_pitch_spread_st =</span> <span class="fu">mean</span>(pitch_spread_st),</span>
+<span id="cb1-373"><a href="#cb1-373" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_pitch_iqr_st =</span> <span class="fu">mean</span>(pitch_iqr_st),</span>
+<span id="cb1-374"><a href="#cb1-374" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_hedges_per_100 =</span> <span class="fu">mean</span>(hedges_per_100),</span>
+<span id="cb1-375"><a href="#cb1-375" aria-hidden="true" tabindex="-1"></a>            <span class="at">speakers_with_frame =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(face_pct)),</span>
+<span id="cb1-376"><a href="#cb1-376" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_face_pct =</span> <span class="fu">mean</span>(face_pct, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-377"><a href="#cb1-377" aria-hidden="true" tabindex="-1"></a>            <span class="at">share_centered =</span> <span class="fu">mean</span>(centered, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb1-378"><a href="#cb1-378" aria-hidden="true" tabindex="-1"></a>gender_summary</span>
+<span id="cb1-379"><a href="#cb1-379" aria-hidden="true" tabindex="-1"></a><span class="co"># na.rm = TRUE: one speaker with no detected pause no longer turns a group mean into NaN.</span></span>
+<span id="cb1-380"><a href="#cb1-380" aria-hidden="true" tabindex="-1"></a><span class="co"># speakers_with_frame: legislators with at least one checked frame. Report it next to</span></span>
+<span id="cb1-381"><a href="#cb1-381" aria-hidden="true" tabindex="-1"></a><span class="co"># mean_face_pct, because face size is only available for those people.</span></span>
+<span id="cb1-382"><a href="#cb1-382" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-383"><a href="#cb1-383" aria-hidden="true" tabindex="-1"></a><span class="co"># POSTER FIGURE 1: one dot per legislator, four delivery measures.</span></span>
+<span id="cb1-384"><a href="#cb1-384" aria-hidden="true" tabindex="-1"></a>fig1_data <span class="ot">&lt;-</span> speakers <span class="sc">|&gt;</span></span>
+<span id="cb1-385"><a href="#cb1-385" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(words_per_min, pause_pct, mean_pause_sec, pitch_spread_st),</span>
+<span id="cb1-386"><a href="#cb1-386" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">"measure"</span>, <span class="at">values_to =</span> <span class="st">"value"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-387"><a href="#cb1-387" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(value)) <span class="sc">|&gt;</span></span>
+<span id="cb1-388"><a href="#cb1-388" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">measure =</span> <span class="fu">recode</span>(measure,</span>
+<span id="cb1-389"><a href="#cb1-389" aria-hidden="true" tabindex="-1"></a>    <span class="at">words_per_min =</span> <span class="st">"Speech rate (words/min)"</span>, <span class="at">pause_pct =</span> <span class="st">"Pause time (% of clip)"</span>,</span>
+<span id="cb1-390"><a href="#cb1-390" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_pause_sec =</span> <span class="st">"Mean pause (s)"</span>, <span class="at">pitch_spread_st =</span> <span class="st">"Pitch variation (semitones)"</span>))</span>
+<span id="cb1-391"><a href="#cb1-391" aria-hidden="true" tabindex="-1"></a>fig1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(fig1_data, <span class="fu">aes</span>(gender, value)) <span class="sc">+</span></span>
+<span id="cb1-392"><a href="#cb1-392" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"grey90"</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>, <span class="at">width =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb1-393"><a href="#cb1-393" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> party), <span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">seed =</span> <span class="dv">4130</span>),</span>
+<span id="cb1-394"><a href="#cb1-394" aria-hidden="true" tabindex="-1"></a>             <span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb1-395"><a href="#cb1-395" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> measure, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb1-396"><a href="#cb1-396" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">D =</span> <span class="st">"#2166ac"</span>, <span class="at">R =</span> <span class="st">"#b2182b"</span>, <span class="at">I =</span> <span class="st">"grey40"</span>)) <span class="sc">+</span></span>
+<span id="cb1-397"><a href="#cb1-397" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">color =</span> <span class="st">"Party"</span>) <span class="sc">+</span>   <span class="co"># the poster heading carries the title</span></span>
+<span id="cb1-398"><a href="#cb1-398" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span>
+<span id="cb1-399"><a href="#cb1-399" aria-hidden="true" tabindex="-1"></a>fig1</span>
+<span id="cb1-400"><a href="#cb1-400" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"outputs/fig1_delivery_by_gender.png"</span>, fig1, <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="fl">5.2</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
+<span id="cb1-401"><a href="#cb1-401" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-402"><a href="#cb1-402" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-403"><a href="#cb1-403" aria-hidden="true" tabindex="-1"></a><span class="co"># P-9 | DOES DELIVERY CHANGE WITH THE ISSUE? ------------------------------</span></span>
+<span id="cb1-404"><a href="#cb1-404" aria-hidden="true" tabindex="-1"></a>issue_labels <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">recode</span>(x, <span class="at">economy =</span> <span class="st">"Economy"</span>,</span>
+<span id="cb1-405"><a href="#cb1-405" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">education_family =</span> <span class="st">"Education</span><span class="sc">\n</span><span class="st">&amp; family"</span>,</span>
+<span id="cb1-406"><a href="#cb1-406" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">health =</span> <span class="st">"Health"</span>, <span class="at">security =</span> <span class="st">"Security"</span>)</span>
+<span id="cb1-407"><a href="#cb1-407" aria-hidden="true" tabindex="-1"></a><span class="co"># recode() leaves any other issue name unchanged, so no label goes blank.</span></span>
+<span id="cb1-408"><a href="#cb1-408" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-409"><a href="#cb1-409" aria-hidden="true" tabindex="-1"></a><span class="co"># Relative pitch only means something for people heard on 2+ issues: a legislator</span></span>
+<span id="cb1-410"><a href="#cb1-410" aria-hidden="true" tabindex="-1"></a><span class="co"># whose clips are all on one issue sits near 0 there by construction.</span></span>
+<span id="cb1-411"><a href="#cb1-411" aria-hidden="true" tabindex="-1"></a>multi_issue <span class="ot">&lt;-</span> research <span class="sc">|&gt;</span> <span class="fu">group_by</span>(speaker) <span class="sc">|&gt;</span></span>
+<span id="cb1-412"><a href="#cb1-412" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">issues =</span> <span class="fu">n_distinct</span>(issue_area)) <span class="sc">|&gt;</span> <span class="fu">filter</span>(issues <span class="sc">&gt;=</span> <span class="dv">2</span>)</span>
+<span id="cb1-413"><a href="#cb1-413" aria-hidden="true" tabindex="-1"></a>speaker_issue <span class="ot">&lt;-</span> research <span class="sc">|&gt;</span></span>
+<span id="cb1-414"><a href="#cb1-414" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(speaker <span class="sc">%in%</span> multi_issue<span class="sc">$</span>speaker) <span class="sc">|&gt;</span></span>
+<span id="cb1-415"><a href="#cb1-415" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(speaker, gender, party, issue_area) <span class="sc">|&gt;</span></span>
+<span id="cb1-416"><a href="#cb1-416" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">clips =</span> <span class="fu">n</span>(), <span class="at">pitch_rel_st =</span> <span class="fu">mean</span>(pitch_rel_st),</span>
+<span id="cb1-417"><a href="#cb1-417" aria-hidden="true" tabindex="-1"></a>            <span class="at">words_per_min =</span> <span class="fu">mean</span>(words_per_min), <span class="at">pause_pct =</span> <span class="fu">mean</span>(pause_pct),</span>
+<span id="cb1-418"><a href="#cb1-418" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb1-419"><a href="#cb1-419" aria-hidden="true" tabindex="-1"></a>issue_summary <span class="ot">&lt;-</span> speaker_issue <span class="sc">|&gt;</span></span>
+<span id="cb1-420"><a href="#cb1-420" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(issue_area, gender) <span class="sc">|&gt;</span></span>
+<span id="cb1-421"><a href="#cb1-421" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">speakers =</span> <span class="fu">n</span>(), <span class="at">clips =</span> <span class="fu">sum</span>(clips),</span>
+<span id="cb1-422"><a href="#cb1-422" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_pitch_rel_st =</span> <span class="fu">mean</span>(pitch_rel_st),</span>
+<span id="cb1-423"><a href="#cb1-423" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_wpm =</span> <span class="fu">mean</span>(words_per_min), <span class="at">mean_pause_pct =</span> <span class="fu">mean</span>(pause_pct),</span>
+<span id="cb1-424"><a href="#cb1-424" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb1-425"><a href="#cb1-425" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(multi_issue)</span>
+<span id="cb1-426"><a href="#cb1-426" aria-hidden="true" tabindex="-1"></a>issue_summary</span>
+<span id="cb1-427"><a href="#cb1-427" aria-hidden="true" tabindex="-1"></a><span class="co"># One value per legislator per issue (each person counts once per issue), only for the</span></span>
+<span id="cb1-428"><a href="#cb1-428" aria-hidden="true" tabindex="-1"></a><span class="co"># nrow(multi_issue) legislators heard on 2+ issues. Report that number with Figure 2.</span></span>
+<span id="cb1-429"><a href="#cb1-429" aria-hidden="true" tabindex="-1"></a><span class="co"># pitch_rel_st &gt; 0: the person speaks higher than their own usual pitch on this issue.</span></span>
+<span id="cb1-430"><a href="#cb1-430" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a><span class="co"># POSTER FIGURE 2: relative pitch by issue area.</span></span>
+<span id="cb1-432"><a href="#cb1-432" aria-hidden="true" tabindex="-1"></a>fig2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(speaker_issue, <span class="fu">aes</span>(issue_area, pitch_rel_st, <span class="at">color =</span> gender)) <span class="sc">+</span></span>
+<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb1-434"><a href="#cb1-434" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.5</span>), <span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb1-435"><a href="#cb1-435" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"crossbar"</span>, <span class="at">width =</span> <span class="fl">0.4</span>,</span>
+<span id="cb1-436"><a href="#cb1-436" aria-hidden="true" tabindex="-1"></a>               <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
+<span id="cb1-437"><a href="#cb1-437" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">man =</span> <span class="st">"#5e3c99"</span>, <span class="at">woman =</span> <span class="st">"#e66101"</span>)) <span class="sc">+</span></span>
+<span id="cb1-438"><a href="#cb1-438" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Semitones vs. own median"</span>, <span class="at">color =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb1-439"><a href="#cb1-439" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">labels =</span> issue_labels) <span class="sc">+</span></span>
+<span id="cb1-440"><a href="#cb1-440" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span>
+<span id="cb1-441"><a href="#cb1-441" aria-hidden="true" tabindex="-1"></a>fig2</span>
+<span id="cb1-442"><a href="#cb1-442" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"outputs/fig2_pitch_by_issue.png"</span>, fig2, <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="fl">4.4</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
+<span id="cb1-443"><a href="#cb1-443" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-444"><a href="#cb1-444" aria-hidden="true" tabindex="-1"></a><span class="co"># H3: DOES THE GENDER DIFFERENCE SHRINK ON EDUCATION/FAMILY?</span></span>
+<span id="cb1-445"><a href="#cb1-445" aria-hidden="true" tabindex="-1"></a><span class="co"># Speaker level within each issue, then women's mean minus men's mean per issue.</span></span>
+<span id="cb1-446"><a href="#cb1-446" aria-hidden="true" tabindex="-1"></a>issue_gaps <span class="ot">&lt;-</span> research <span class="sc">|&gt;</span></span>
+<span id="cb1-447"><a href="#cb1-447" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(issue_area, speaker, gender) <span class="sc">|&gt;</span></span>
+<span id="cb1-448"><a href="#cb1-448" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">pause_pct =</span> <span class="fu">mean</span>(pause_pct),</span>
+<span id="cb1-449"><a href="#cb1-449" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_pause_sec =</span> <span class="fu">mean</span>(mean_pause_sec, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-450"><a href="#cb1-450" aria-hidden="true" tabindex="-1"></a>            <span class="at">pitch_spread_st =</span> <span class="fu">mean</span>(pitch_spread_st), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-451"><a href="#cb1-451" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(issue_area, gender) <span class="sc">|&gt;</span></span>
+<span id="cb1-452"><a href="#cb1-452" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">speakers =</span> <span class="fu">n</span>(), <span class="at">pause_pct =</span> <span class="fu">mean</span>(pause_pct),</span>
+<span id="cb1-453"><a href="#cb1-453" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_pause_sec =</span> <span class="fu">mean</span>(mean_pause_sec, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-454"><a href="#cb1-454" aria-hidden="true" tabindex="-1"></a>            <span class="at">pitch_spread_st =</span> <span class="fu">mean</span>(pitch_spread_st), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-455"><a href="#cb1-455" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> gender,</span>
+<span id="cb1-456"><a href="#cb1-456" aria-hidden="true" tabindex="-1"></a>              <span class="at">values_from =</span> <span class="fu">c</span>(speakers, pause_pct, mean_pause_sec, pitch_spread_st)) <span class="sc">|&gt;</span></span>
+<span id="cb1-457"><a href="#cb1-457" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">gap_pause_pct =</span> pause_pct_woman <span class="sc">-</span> pause_pct_man,</span>
+<span id="cb1-458"><a href="#cb1-458" aria-hidden="true" tabindex="-1"></a>         <span class="at">gap_mean_pause_sec =</span> mean_pause_sec_woman <span class="sc">-</span> mean_pause_sec_man,</span>
+<span id="cb1-459"><a href="#cb1-459" aria-hidden="true" tabindex="-1"></a>         <span class="at">gap_pitch_spread_st =</span> pitch_spread_st_woman <span class="sc">-</span> pitch_spread_st_man,</span>
+<span id="cb1-460"><a href="#cb1-460" aria-hidden="true" tabindex="-1"></a>         <span class="at">womens_issue =</span> issue_area <span class="sc">==</span> <span class="st">"education_family"</span>)</span>
+<span id="cb1-461"><a href="#cb1-461" aria-hidden="true" tabindex="-1"></a>issue_gaps <span class="sc">|&gt;</span> <span class="fu">select</span>(issue_area, womens_issue, speakers_man, speakers_woman,</span>
+<span id="cb1-462"><a href="#cb1-462" aria-hidden="true" tabindex="-1"></a>                     gap_pause_pct, gap_mean_pause_sec, gap_pitch_spread_st)</span>
+<span id="cb1-463"><a href="#cb1-463" aria-hidden="true" tabindex="-1"></a><span class="co"># H3 expects the gaps to be closer to 0 on education_family than on the other issues.</span></span>
+<span id="cb1-464"><a href="#cb1-464" aria-hidden="true" tabindex="-1"></a><span class="co"># Each issue has few speakers per gender: describe the pattern; don't test it.</span></span>
+<span id="cb1-465"><a href="#cb1-465" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-466"><a href="#cb1-466" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-467"><a href="#cb1-467" aria-hidden="true" tabindex="-1"></a><span class="co"># P-9b | CAMERA FRAMING: HOW CLOSE IS THE SHOT? -----------------------------</span></span>
+<span id="cb1-468"><a href="#cb1-468" aria-hidden="true" tabindex="-1"></a>framing_data <span class="ot">&lt;-</span> <span class="fu">filter</span>(speakers, <span class="sc">!</span><span class="fu">is.na</span>(face_pct))</span>
+<span id="cb1-469"><a href="#cb1-469" aria-hidden="true" tabindex="-1"></a><span class="co"># POSTER FIGURE 3: one dot per legislator; face size = their face box as % of the frame.</span></span>
+<span id="cb1-470"><a href="#cb1-470" aria-hidden="true" tabindex="-1"></a>fig3 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(framing_data, <span class="fu">aes</span>(gender, face_pct)) <span class="sc">+</span></span>
+<span id="cb1-471"><a href="#cb1-471" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"grey90"</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>, <span class="at">width =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb1-472"><a href="#cb1-472" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> party), <span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">seed =</span> <span class="dv">4130</span>),</span>
+<span id="cb1-473"><a href="#cb1-473" aria-hidden="true" tabindex="-1"></a>             <span class="at">size =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb1-474"><a href="#cb1-474" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">D =</span> <span class="st">"#2166ac"</span>, <span class="at">R =</span> <span class="st">"#b2182b"</span>, <span class="at">I =</span> <span class="st">"grey40"</span>)) <span class="sc">+</span></span>
+<span id="cb1-475"><a href="#cb1-475" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb1-476"><a href="#cb1-476" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Legislator's face box (% of frame)"</span>, <span class="at">color =</span> <span class="st">"Party"</span>) <span class="sc">+</span></span>
+<span id="cb1-477"><a href="#cb1-477" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">20</span>)</span>
+<span id="cb1-478"><a href="#cb1-478" aria-hidden="true" tabindex="-1"></a>fig3</span>
+<span id="cb1-479"><a href="#cb1-479" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"outputs/fig3_framing_by_gender.png"</span>, fig3, <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="fl">3.2</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
+<span id="cb1-480"><a href="#cb1-480" aria-hidden="true" tabindex="-1"></a><span class="co"># Larger = tighter close-up. This describes the CAMERA operator's choices (C-SPAN or the</span></span>
+<span id="cb1-481"><a href="#cb1-481" aria-hidden="true" tabindex="-1"></a><span class="co"># committee), not the legislator's behaviour. Show one example frame on the poster.</span></span>
+<span id="cb1-482"><a href="#cb1-482" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-483"><a href="#cb1-483" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-484"><a href="#cb1-484" aria-hidden="true" tabindex="-1"></a><span class="co"># P-10 | LISTEN: CONNECT THE NUMBERS TO THE VOICES --------------------------</span></span>
+<span id="cb1-485"><a href="#cb1-485" aria-hidden="true" tabindex="-1"></a>fastest <span class="ot">&lt;-</span> research <span class="sc">|&gt;</span> <span class="fu">slice_max</span>(words_per_min, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-486"><a href="#cb1-486" aria-hidden="true" tabindex="-1"></a>slowest <span class="ot">&lt;-</span> research <span class="sc">|&gt;</span> <span class="fu">slice_min</span>(words_per_min, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-487"><a href="#cb1-487" aria-hidden="true" tabindex="-1"></a><span class="fu">html_print</span>(<span class="fu">tagList</span>(</span>
+<span id="cb1-488"><a href="#cb1-488" aria-hidden="true" tabindex="-1"></a>  tags<span class="sc">$</span><span class="fu">h3</span>(<span class="fu">paste0</span>(<span class="st">"Fastest: "</span>, fastest<span class="sc">$</span>speaker, <span class="st">" ("</span>, <span class="fu">round</span>(fastest<span class="sc">$</span>words_per_min), <span class="st">" words/min)"</span>)),</span>
+<span id="cb1-489"><a href="#cb1-489" aria-hidden="true" tabindex="-1"></a>  tags<span class="sc">$</span><span class="fu">p</span>(fastest<span class="sc">$</span>transcript),</span>
+<span id="cb1-490"><a href="#cb1-490" aria-hidden="true" tabindex="-1"></a>  tags<span class="sc">$</span><span class="fu">audio</span>(<span class="at">controls =</span> <span class="cn">NA</span>, <span class="at">src =</span> <span class="fu">dataURI</span>(<span class="at">file =</span> fastest<span class="sc">$</span>audio_file, <span class="at">mime =</span> <span class="st">"audio/wav"</span>)),</span>
+<span id="cb1-491"><a href="#cb1-491" aria-hidden="true" tabindex="-1"></a>  tags<span class="sc">$</span><span class="fu">h3</span>(<span class="fu">paste0</span>(<span class="st">"Slowest: "</span>, slowest<span class="sc">$</span>speaker, <span class="st">" ("</span>, <span class="fu">round</span>(slowest<span class="sc">$</span>words_per_min), <span class="st">" words/min)"</span>)),</span>
+<span id="cb1-492"><a href="#cb1-492" aria-hidden="true" tabindex="-1"></a>  tags<span class="sc">$</span><span class="fu">p</span>(slowest<span class="sc">$</span>transcript),</span>
+<span id="cb1-493"><a href="#cb1-493" aria-hidden="true" tabindex="-1"></a>  tags<span class="sc">$</span><span class="fu">audio</span>(<span class="at">controls =</span> <span class="cn">NA</span>, <span class="at">src =</span> <span class="fu">dataURI</span>(<span class="at">file =</span> slowest<span class="sc">$</span>audio_file, <span class="at">mime =</span> <span class="st">"audio/wav"</span>))</span>
+<span id="cb1-494"><a href="#cb1-494" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb1-495"><a href="#cb1-495" aria-hidden="true" tabindex="-1"></a><span class="co"># Use these two as the "hear the difference" examples on the poster (QR code to clips).</span></span>
+<span id="cb1-496"><a href="#cb1-496" aria-hidden="true" tabindex="-1"></a><span class="co"># To hear any clip while checking transcripts or choosing keep_from/keep_to seconds:</span></span>
+<span id="cb1-497"><a href="#cb1-497" aria-hidden="true" tabindex="-1"></a><span class="co"># html_print(tags$audio(controls = NA, src = dataURI(file = "data/audio/c01.wav", mime = "audio/wav")))</span></span>
+<span id="cb1-498"><a href="#cb1-498" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-499"><a href="#cb1-499" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-500"><a href="#cb1-500" aria-hidden="true" tabindex="-1"></a><span class="co"># P-11 | REGRESSION: GENDER DIFFERENCE, HOLDING PARTY CONSTANT ---------------</span></span>
+<span id="cb1-501"><a href="#cb1-501" aria-hidden="true" tabindex="-1"></a><span class="co"># Speaker level (one row per legislator), as in W11B-9: lm() expresses a mean difference.</span></span>
+<span id="cb1-502"><a href="#cb1-502" aria-hidden="true" tabindex="-1"></a><span class="co"># One model per outcome, the same formula each time; the loop collects the results.</span></span>
+<span id="cb1-503"><a href="#cb1-503" aria-hidden="true" tabindex="-1"></a><span class="co"># H1 -&gt; pause_pct and mean_pause_sec; H2 -&gt; pitch_spread_st; Q4 -&gt; face_pct.</span></span>
+<span id="cb1-504"><a href="#cb1-504" aria-hidden="true" tabindex="-1"></a>outcomes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"words_per_min"</span>, <span class="st">"pause_pct"</span>, <span class="st">"mean_pause_sec"</span>, <span class="st">"pitch_spread_st"</span>,</span>
+<span id="cb1-505"><a href="#cb1-505" aria-hidden="true" tabindex="-1"></a>              <span class="st">"hedges_per_100"</span>, <span class="st">"face_pct"</span>)</span>
+<span id="cb1-506"><a href="#cb1-506" aria-hidden="true" tabindex="-1"></a>model_table <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
+<span id="cb1-507"><a href="#cb1-507" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (outcome <span class="cf">in</span> outcomes) {</span>
+<span id="cb1-508"><a href="#cb1-508" aria-hidden="true" tabindex="-1"></a>  model <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">as.formula</span>(<span class="fu">paste</span>(outcome, <span class="st">"~ gender + party"</span>)), <span class="at">data =</span> speakers)</span>
+<span id="cb1-509"><a href="#cb1-509" aria-hidden="true" tabindex="-1"></a>  one_model <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">outcome =</span> outcome, <span class="at">term =</span> <span class="fu">names</span>(<span class="fu">coef</span>(model)),</span>
+<span id="cb1-510"><a href="#cb1-510" aria-hidden="true" tabindex="-1"></a>                          <span class="at">estimate =</span> <span class="fu">coef</span>(model), <span class="at">conf.low =</span> <span class="fu">confint</span>(model)[, <span class="dv">1</span>],</span>
+<span id="cb1-511"><a href="#cb1-511" aria-hidden="true" tabindex="-1"></a>                          <span class="at">conf.high =</span> <span class="fu">confint</span>(model)[, <span class="dv">2</span>], <span class="at">n =</span> <span class="fu">nobs</span>(model))</span>
+<span id="cb1-512"><a href="#cb1-512" aria-hidden="true" tabindex="-1"></a>  model_table <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(model_table, one_model)</span>
+<span id="cb1-513"><a href="#cb1-513" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-514"><a href="#cb1-514" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(model_table) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb1-515"><a href="#cb1-515" aria-hidden="true" tabindex="-1"></a>model_table <span class="sc">|&gt;</span> <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"genderwoman"</span>)</span>
+<span id="cb1-516"><a href="#cb1-516" aria-hidden="true" tabindex="-1"></a><span class="co"># genderwoman = women's mean minus men's mean, among legislators of the same party.</span></span>
+<span id="cb1-517"><a href="#cb1-517" aria-hidden="true" tabindex="-1"></a><span class="co"># lm() drops legislators with NA (no checked frame, no detected pause), so n varies.</span></span>
+<span id="cb1-518"><a href="#cb1-518" aria-hidden="true" tabindex="-1"></a><span class="co"># With ~30 people, intervals will be wide: report them, and describe, don't overclaim.</span></span>
+<span id="cb1-519"><a href="#cb1-519" aria-hidden="true" tabindex="-1"></a><span class="co"># These are associations in the hearings we chose, not effects of gender in general.</span></span>
+<span id="cb1-520"><a href="#cb1-520" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-521"><a href="#cb1-521" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-522"><a href="#cb1-522" aria-hidden="true" tabindex="-1"></a><span class="co"># P-12 | SAVE EVERYTHING FOR THE POSTER -----------------------------------</span></span>
+<span id="cb1-523"><a href="#cb1-523" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(speakers, <span class="st">"outputs/speaker_summary.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-524"><a href="#cb1-524" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(gender_summary, <span class="st">"outputs/gender_summary.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-525"><a href="#cb1-525" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(issue_summary, <span class="st">"outputs/issue_summary.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-526"><a href="#cb1-526" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(issue_gaps, <span class="st">"outputs/issue_gaps.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-527"><a href="#cb1-527" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(issue_check, <span class="st">"outputs/issue_dictionary_check.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-528"><a href="#cb1-528" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(model_table, <span class="st">"outputs/model_table.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-529"><a href="#cb1-529" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(corrections, <span class="st">"outputs/transcript_corrections.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-530"><a href="#cb1-530" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(octave_check, <span class="st">"outputs/pitch_octave_check.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-531"><a href="#cb1-531" aria-hidden="true" tabindex="-1"></a><span class="co"># Example frame for the poster: the checked frame with the tightest close-up, box drawn.</span></span>
+<span id="cb1-532"><a href="#cb1-532" aria-hidden="true" tabindex="-1"></a>example <span class="ot">&lt;-</span> research <span class="sc">|&gt;</span> <span class="fu">filter</span>(largest_is_speaker <span class="sc">%in%</span> <span class="st">"yes"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-533"><a href="#cb1-533" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(largest_face_pct, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-534"><a href="#cb1-534" aria-hidden="true" tabindex="-1"></a>picture <span class="ot">&lt;-</span> <span class="fu">image_scale</span>(<span class="fu">image_read</span>(example<span class="sc">$</span>frame_file), <span class="st">"640x640&gt;"</span>)</span>
+<span id="cb1-535"><a href="#cb1-535" aria-hidden="true" tabindex="-1"></a>largest <span class="ot">&lt;-</span> <span class="fu">image_detect_faces</span>(picture)<span class="sc">$</span>detections <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">area =</span> width <span class="sc">*</span> height) <span class="sc">|&gt;</span></span>
+<span id="cb1-536"><a href="#cb1-536" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(area, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-537"><a href="#cb1-537" aria-hidden="true" tabindex="-1"></a>marked_picture <span class="ot">&lt;-</span> <span class="fu">image_draw</span>(picture)</span>
+<span id="cb1-538"><a href="#cb1-538" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">3</span>, <span class="dv">2</span><span class="sc">/</span><span class="dv">3</span>) <span class="sc">*</span> <span class="fu">image_info</span>(picture)<span class="sc">$</span>width, <span class="at">col =</span> <span class="st">"white"</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">3</span>)</span>
+<span id="cb1-539"><a href="#cb1-539" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(largest, <span class="fu">rect</span>(x, y, x <span class="sc">+</span> width, y <span class="sc">+</span> height, <span class="at">border =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">4</span>))</span>
+<span id="cb1-540"><a href="#cb1-540" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span>
+<span id="cb1-541"><a href="#cb1-541" aria-hidden="true" tabindex="-1"></a><span class="fu">image_write</span>(marked_picture, <span class="st">"outputs/example_frame.jpg"</span>)</span>
+<span id="cb1-542"><a href="#cb1-542" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="fu">paste0</span>(example<span class="sc">$</span>speaker, <span class="st">", "</span>, example<span class="sc">$</span>hearing_title, <span class="st">" ("</span>, example<span class="sc">$</span>hearing_date,</span>
+<span id="cb1-543"><a href="#cb1-543" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"). Face box = "</span>, <span class="fu">round</span>(example<span class="sc">$</span>largest_face_pct, <span class="dv">1</span>), <span class="st">"% of frame."</span>),</span>
+<span id="cb1-544"><a href="#cb1-544" aria-hidden="true" tabindex="-1"></a>           <span class="st">"outputs/example_frame_caption.txt"</span>)</span>
+<span id="cb1-545"><a href="#cb1-545" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-546"><a href="#cb1-546" aria-hidden="true" tabindex="-1"></a><span class="co"># For the website: the two "hear the difference" clips from P-10, with a label each.</span></span>
+<span id="cb1-547"><a href="#cb1-547" aria-hidden="true" tabindex="-1"></a><span class="fu">file.copy</span>(fastest<span class="sc">$</span>audio_file, <span class="st">"outputs/listen_fastest.wav"</span>, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-548"><a href="#cb1-548" aria-hidden="true" tabindex="-1"></a><span class="fu">file.copy</span>(slowest<span class="sc">$</span>audio_file, <span class="st">"outputs/listen_slowest.wav"</span>, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-549"><a href="#cb1-549" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="fu">paste0</span>(fastest<span class="sc">$</span>speaker, <span class="st">" ("</span>, fastest<span class="sc">$</span>party, <span class="st">"), "</span>, fastest<span class="sc">$</span>hearing_title, <span class="st">": "</span>,</span>
+<span id="cb1-550"><a href="#cb1-550" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">round</span>(fastest<span class="sc">$</span>words_per_min), <span class="st">" words per minute"</span>), <span class="st">"outputs/listen_fastest.txt"</span>)</span>
+<span id="cb1-551"><a href="#cb1-551" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="fu">paste0</span>(slowest<span class="sc">$</span>speaker, <span class="st">" ("</span>, slowest<span class="sc">$</span>party, <span class="st">"), "</span>, slowest<span class="sc">$</span>hearing_title, <span class="st">": "</span>,</span>
+<span id="cb1-552"><a href="#cb1-552" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">round</span>(slowest<span class="sc">$</span>words_per_min), <span class="st">" words per minute"</span>), <span class="st">"outputs/listen_slowest.txt"</span>)</span>
+<span id="cb1-553"><a href="#cb1-553" aria-hidden="true" tabindex="-1"></a><span class="co"># To update the website: render poster.qmd, then copy poster.html into the website's</span></span>
+<span id="cb1-554"><a href="#cb1-554" aria-hidden="true" tabindex="-1"></a><span class="co"># congress-voice/ folder and everything in outputs/ into congress-voice/outputs/.</span></span>
+<span id="cb1-555"><a href="#cb1-555" aria-hidden="true" tabindex="-1"></a><span class="co"># Render the website and push: the figures and audio players appear on Research.</span></span>
+<span id="cb1-556"><a href="#cb1-556" aria-hidden="true" tabindex="-1"></a><span class="co"># Poster checklist: question, how clips were chosen (table of hearings), Figure 1,</span></span>
+<span id="cb1-557"><a href="#cb1-557" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 2 (with the number of multi-issue legislators), issue_gaps for H3,</span></span>
+<span id="cb1-558"><a href="#cb1-558" aria-hidden="true" tabindex="-1"></a><span class="co"># model_table rows for genderwoman, two clips to hear, word lists, limits:</span></span>
+<span id="cb1-559"><a href="#cb1-559" aria-hidden="true" tabindex="-1"></a><span class="co"># - transcription errors: words_corrected from transcript_corrections.csv</span></span>
+<span id="cb1-560"><a href="#cb1-560" aria-hidden="true" tabindex="-1"></a><span class="co"># - pause detection counts silence from any source; clips trimmed to the legislator (P-2b)</span></span>
+<span id="cb1-561"><a href="#cb1-561" aria-hidden="true" tabindex="-1"></a><span class="co"># - pitch tracking can jump an octave: pct_dropped from pitch_octave_check.csv</span></span>
+<span id="cb1-562"><a href="#cb1-562" aria-hidden="true" tabindex="-1"></a><span class="co"># - RMS and face size depend on each room's microphones and camera setup</span></span>
+<span id="cb1-563"><a href="#cb1-563" aria-hidden="true" tabindex="-1"></a><span class="co"># - small, non-random sample of hearings and legislators</span></span>
+<span id="cb1-564"><a href="#cb1-564" aria-hidden="true" tabindex="-1"></a><span class="co"># - face detector misses and false positives; one frame per clip; framing reflects the</span></span>
+<span id="cb1-565"><a href="#cb1-565" aria-hidden="true" tabindex="-1"></a><span class="co">#   camera operator, not the legislator</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </section>
 </section>
 <section id="what-comes-next" class="level2">

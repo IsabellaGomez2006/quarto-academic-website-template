@@ -542,6 +542,17 @@ image_write(marked_picture, "outputs/example_frame.jpg")
 writeLines(paste0(example$speaker, ", ", example$hearing_title, " (", example$hearing_date,
                   "). Face box = ", round(example$largest_face_pct, 1), "% of frame."),
            "outputs/example_frame_caption.txt")
+
+# For the website: the two "hear the difference" clips from P-10, with a label each.
+file.copy(fastest$audio_file, "outputs/listen_fastest.wav", overwrite = TRUE)
+file.copy(slowest$audio_file, "outputs/listen_slowest.wav", overwrite = TRUE)
+writeLines(paste0(fastest$speaker, " (", fastest$party, "), ", fastest$hearing_title, ": ",
+                  round(fastest$words_per_min), " words per minute"), "outputs/listen_fastest.txt")
+writeLines(paste0(slowest$speaker, " (", slowest$party, "), ", slowest$hearing_title, ": ",
+                  round(slowest$words_per_min), " words per minute"), "outputs/listen_slowest.txt")
+# To update the website: render poster.qmd, then copy poster.html into the website's
+# congress-voice/ folder and everything in outputs/ into congress-voice/outputs/.
+# Render the website and push: the figures and audio players appear on Research.
 # Poster checklist: question, how clips were chosen (table of hearings), Figure 1,
 # Figure 2 (with the number of multi-issue legislators), issue_gaps for H3,
 # model_table rows for genderwoman, two clips to hear, word lists, limits:

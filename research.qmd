@@ -1,6 +1,12 @@
 ---
 title: "Academic interests & research"
 subtitle: "Questions, small projects, and work in progress."
+resources:
+  - congress-voice/Congress_Voice_Project.R
+  - congress-voice/Congress_Voice_Project.zip
+  - congress-voice/poster.html
+  - congress-voice/index.html
+  - congress-voice/outputs/*
 ---
 
 <!-- RESEARCH: replace these examples with your interests and one course project. -->
@@ -27,15 +33,21 @@ I'm interested in how people participate in public life, how communities differ,
 
 [Read a reflection on this project](posts/learning-from-a-chart.qmd)
 
-### Gender and vocal delivery in congressional hearings
+## Final project: gender and vocal delivery in congressional hearings {#final-project}
 
-[POLS 4130 FINAL PROJECT · IN PROGRESS]{.project-label}
+[POLS 4130 FINAL PROJECT · FALL 2026 · RESULTS IN PROGRESS]{.project-label}
 
-**Question.** When members of Congress question a witness, do women and men differ in speech rate, pausing and pitch movement, and do hearing cameras frame them the same way?
+When members of Congress question a witness, do women and men sound different, and does the
+hearing camera show them differently? I measure hearing audio, Whisper transcripts and video
+frames in R. Every number on the poster comes straight from the code.
 
-**Approach.** Use R to measure hearing audio (speech rate, pauses, pitch), Whisper transcripts (hedges and issue words) and video frames (face size), then compare legislators while holding party constant.
+::: {.callout-note}
+## Results in progress
+Highlighted boxes on the poster, the figures and the audio clips fill in once every clip has
+been measured, every transcript checked by ear and every face box checked by eye.
+:::
 
-**What I'm learning.** Every measure needs a check by eye or ear: transcripts, face boxes and pitch tracks all make mistakes that can drive a result.
+### Poster
 
 ```{=html}
 <div class="poster-frame" style="position:relative;width:100%;aspect-ratio:1648/1248;overflow:hidden;border:1px solid #d9d6e0;border-radius:8px;margin:0.5rem 0 1rem;">
@@ -55,7 +67,134 @@ I'm interested in how people participate in public life, how communities differ,
 </script>
 ```
 
-[See the project page, R code and full project](congress-voice/index.qmd)
+
+[Open the poster full size](congress-voice/poster.html){.btn .btn-primary target="_blank"}
+[Download the R script](congress-voice/Congress_Voice_Project.R){.btn .btn-outline-primary download="Congress_Voice_Project.R"}
+[Download the full project](congress-voice/Congress_Voice_Project.zip){.btn .btn-outline-primary download="Congress_Voice_Project.zip"}
+
+### Results and audio
+
+```{=html}
+<div id="cv-results">
+  <p id="cv-results-empty" class="text-muted"><em>Figures, the example frame and the audio clips appear here once the clips have been measured.</em></p>
+  <figure class="cv-item" data-src="congress-voice/outputs/fig1_delivery_by_gender.png" hidden>
+    <img alt="Figure 1: speech rate, pause time, mean pause and pitch variation for each legislator, women vs. men" style="width:100%">
+    <figcaption><strong>Figure 1. Delivery by gender.</strong> Each dot is one legislator, averaged over their clips.</figcaption>
+  </figure>
+  <figure class="cv-item" data-src="congress-voice/outputs/fig2_pitch_by_issue.png" hidden>
+    <img alt="Figure 2: pitch relative to each legislator's own median, by issue area and gender" style="width:100%">
+    <figcaption><strong>Figure 2. Delivery by issue.</strong> Each dot is one legislator on one issue (legislators heard on 2+ issues). Above 0 = higher than their usual pitch.</figcaption>
+  </figure>
+  <figure class="cv-item" data-src="congress-voice/outputs/fig3_framing_by_gender.png" hidden>
+    <img alt="Figure 3: legislator's face box as a percentage of the frame, women vs. men" style="width:100%">
+    <figcaption><strong>Figure 3. Camera framing.</strong> Each dot is one legislator; only frames checked by eye.</figcaption>
+  </figure>
+  <figure class="cv-item" data-src="congress-voice/outputs/example_frame.jpg" data-caption="congress-voice/outputs/example_frame_caption.txt" hidden>
+    <img alt="Example hearing frame with the legislator's face box in red and the thirds of the frame dashed" style="width:100%;max-width:640px">
+    <figcaption><strong>Example frame.</strong> <span class="cv-caption"></span> Red = largest face box; dashed = thirds of the frame.</figcaption>
+  </figure>
+  <div class="cv-item" data-src="congress-voice/outputs/listen_fastest.wav" data-caption="congress-voice/outputs/listen_fastest.txt" data-kind="audio" hidden>
+    <h4>Hear the difference: fastest speaker</h4>
+    <p class="cv-caption"></p>
+    <audio controls preload="none" style="width:100%"></audio>
+  </div>
+  <div class="cv-item" data-src="congress-voice/outputs/listen_slowest.wav" data-caption="congress-voice/outputs/listen_slowest.txt" data-kind="audio" hidden>
+    <h4>Hear the difference: slowest speaker</h4>
+    <p class="cv-caption"></p>
+    <audio controls preload="none" style="width:100%"></audio>
+  </div>
+</div>
+<script>
+(function () {
+  var items = document.querySelectorAll('#cv-results .cv-item');
+  var shown = 0;
+  items.forEach(function (item) {
+    var src = item.getAttribute('data-src');
+    fetch(src, { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) return;
+      var media = item.querySelector(item.getAttribute('data-kind') === 'audio' ? 'audio' : 'img');
+      media.src = src;
+      item.hidden = false;
+      shown++;
+      document.getElementById('cv-results-empty').hidden = true;
+      var cap = item.getAttribute('data-caption');
+      if (cap) fetch(cap).then(function (c) { return c.ok ? c.text() : ''; })
+        .then(function (t) { item.querySelector('.cv-caption').textContent = t.trim(); });
+    }).catch(function () {});
+  });
+})();
+</script>
+```
+
+### Question
+
+When members of Congress question a witness, do women and men differ in speech rate,
+pausing and pitch movement? Does delivery shift with the issue being discussed? And do
+hearing cameras frame women and men the same way?
+
+### Expectations
+
+1. **H1:** Women pause less often and more briefly than men.
+2. **H2:** Women show less pitch variation than men.
+3. **H3:** The gender difference shrinks on issues coded as women's issues (education, family).
+4. **Q4 (exploratory):** Are women and men shown in equally close shots?
+
+### Data
+
+I use hearings where women and men on the same committee question the same witness, so the
+room, microphones, cameras and topic stay constant. Each clip is 45–90 seconds of one legislator
+questioning a witness, cut to that legislator's voice only, plus one still frame from the
+middle of the clip. Sources: committee YouTube channels and C-SPAN, with member details
+from congress.gov.
+
+**Pipeline:** hearing video → clip (WAV) + mid-clip still → audio measures, Whisper
+transcript, face boxes → one row per clip → one row per legislator → poster, rendered
+straight from the saved results so every number comes from the code.
+
+### Measures
+
+| Measure | How it is computed |
+|---|---|
+| Speech rate | Words ÷ clip minutes, pauses included |
+| Pause time | Share of the clip in gaps ≥ 0.3 s; mean gap length |
+| Pitch variation | SD of F0, in semitones from the speaker's own median (octave errors removed) |
+| Relative pitch | Clip median F0 compared with the speaker's usual pitch |
+| Hedges | *maybe, perhaps, I guess, kind of, sort of*… per 100 words, not counting "what kind of" |
+| Issue words | Short dictionary per issue, per 100 words, checked against the hearing's coded issue |
+| Face size | Legislator's face box as % of the frame (checked by eye) |
+
+Pitch is measured against each person's own voice, so natural voice differences don't drive
+the results. Each legislator counts once: clips are averaged within each person before women
+and men are compared, and regressions hold party constant.
+
+### Tools
+
+R packages: `tuneR` and `soundgen` (audio), `audio.whisper` (speech-to-text),
+`tidytext` and `stringr` (text), `magick` and `image.libfacedetection` (images),
+`dplyr`, `tidyr` and `ggplot2`.
+
+### Limits
+
+- A small, non-random sample: the patterns describe these hearings, not all of Congress.
+- Pause detection counts any silence.
+- The pitch tracker can jump an octave; those frames are dropped, and I report the share.
+- Loudness and face size depend on each room's microphones and camera setup.
+- The face detector misses some faces and makes false detections. There is one frame per clip,
+  and framing reflects the camera operator, not the legislator.
+- Whisper makes transcription errors; I report how many words I corrected by hand.
+
+### Code
+
+The full script is below. Run it one block at a time in RStudio.
+
+<details>
+<summary>Show the full R script</summary>
+
+```r
+{{< include congress-voice/Congress_Voice_Project.R >}}
+```
+
+</details>
 
 ## What comes next
 
