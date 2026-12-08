@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Do women and men in Congress sound different, and look different on camera, when they question witnesses?</title>
+<title>Talarico vs. Paxton: how did they sound, what did they say, and how did the camera show them?</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -538,16 +538,16 @@ body { background: #fbfaf7; }
 
 
 <header id="title-block-header">
-<h1 class="title">Do women and men in Congress sound different, and look different on camera, when they question witnesses?</h1>
+<h1 class="title">Talarico vs. Paxton: how did they sound, what did they say, and how did the camera show them?</h1>
 
 </header>
 
 
 <div class="poster">
 <div class="header">
-<section id="do-women-and-men-in-congress-sound-different-and-look-different-on-camera-when-they-question-witnesses" class="titles">
-<h1>Do women and men in Congress sound different, and look different on camera, when they question witnesses?</h1>
-<p>Gender, vocal delivery and camera framing in U.S. congressional committee hearings, measured from audio, transcripts and video frames</p>
+<section id="talarico-vs.-paxton-how-did-they-sound-what-did-they-say-and-how-did-the-camera-show-them" class="titles">
+<h1>Talarico vs. Paxton: how did they sound, what did they say, and how did the camera show them?</h1>
+<p>The 2026 Texas U.S. Senate race, measured from speech audio, transcripts and video frames</p>
 </section>
 <div class="byline">
 <p><strong>[Your name]</strong><br>POLS 4130 Computational Social Science<br>Prof. Shuyuan Shen · Fall 2026</p>
@@ -556,29 +556,30 @@ body { background: #fbfaf7; }
 <div class="columns3">
 <div class="col">
 <h2 id="question" class="anchored">Question</h2>
-<p>When members of Congress question a witness, do women and men differ in speech rate, pausing and pitch movement? Does delivery shift with the issue? Do hearing cameras frame women and men the same way?</p>
+<p>How did James Talarico (D) and Ken Paxton (R) differ in vocal delivery, issue focus and camera framing, and did that change from the primaries to the general election to election night?</p>
+<p><span class="note">Talarico won on Nov. 3, 2026 (AP call), after Paxton beat Sen. John Cornyn in the Republican runoff. This poster describes their speech; it does not explain the result.</span></p>
 <h2 id="expectations" class="anchored">Expectations</h2>
 <ol type="1">
-<li><strong>H1</strong> Women pause less, and more briefly, than men.</li>
-<li><strong>H2</strong> Women show less pitch variation than men.</li>
-<li><strong>H3</strong> The gender difference shrinks on issues coded as women’s (education, family).</li>
-<li><strong>Q4</strong> (exploratory) Are women and men shown in equally close shots?</li>
+<li><strong>H1</strong> Both candidates speak faster, with more pitch movement, in speeches than in interviews.</li>
+<li><strong>H2</strong> Each candidate’s issue words follow his campaign’s main themes.</li>
+<li><strong>H3</strong> Mentions of the opponent rise from the primary to the general election.</li>
+<li><strong>Q4</strong> (exploratory) Do the campaigns’ own videos show the candidate closer up than news coverage?</li>
 </ol>
 <h2 id="data-audio-text-images" class="anchored">Data: audio + text + images</h2>
-<p>Hearings where women and men on one committee question the same witness, so room, microphones, cameras and topic stay constant.</p>
+<p>The same plan for both candidates: speeches, interviews and ads from each phase of the race, 30–90 s each, cut to the candidate’s voice only.</p>
 <div class="cell">
 <div class="cell-output-display">
 <span class="fill">[Sample table appears after you run the script]</span>
 </div>
 </div>
-<p>Selection rule: <span class="fill">[e.g. all House Energy &amp; Commerce hearings in March 2026 with one witness]</span>. Sources: committee YouTube channels and C-SPAN; member details from congress.gov.</p>
-<p><span class="note">Pipeline: hearing video → 45–90 s clip (WAV) + mid-clip still → audio measures, Whisper text, face boxes → one row per clip. R: tuneR, soundgen, audio.whisper, tidytext, magick, image.libfacedetection. Transcripts checked by ear; face boxes checked by eye.</span></p>
+<p>Selection rule: <span class="fill">[e.g. every speech, interview and ad on each campaign’s YouTube channel and C-SPAN, first 2 per phase]</span>. Sources: campaign channels, C-SPAN and TV news.</p>
+<p><span class="note">Pipeline: video → 30–90 s clip (WAV) + mid-clip still → audio measures, Whisper text, face boxes → one row per clip. R: tuneR, soundgen, audio.whisper, tidytext, magick, image.libfacedetection. Transcripts checked by ear; face boxes by eye.</span></p>
 <h2 id="limits" class="anchored">Limits</h2>
 <ul>
-<li>Small, non-random sample: patterns describe these hearings, not all of Congress.</li>
-<li>Pauses count any silence; clips were cut to the legislator’s voice only.</li>
-<li>Pitch tracking can jump an octave: <span class="fill">[N%]</span> dropped as octave errors.</li>
-<li>Face detector misses and false boxes; one frame per clip; framing reflects the camera operator, and face size depends on each room’s setup.</li>
+<li>Two people and hand-picked events: this describes these clips, not the parties.</li>
+<li>Clips from one event are not independent; ads are scripted and edited.</li>
+<li>Crowd noise shortens pauses: compare speeches with speeches. <span class="fill">[N%]</span> dropped as octave errors.</li>
+<li>One frame per clip; the detector misses faces; the shot reflects whoever filmed it.</li>
 <li>Whisper errors: <span class="fill">[N]</span> words corrected by hand.</li>
 </ul>
 </div>
@@ -601,30 +602,33 @@ body { background: #fbfaf7; }
 <td style="text-align: left;">Words ÷ clip minutes, pauses included</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Pause time</strong></td>
+<td style="text-align: left;"><strong>Pauses</strong></td>
 <td style="text-align: left;">Share of clip in gaps ≥ 0.3 s; mean gap length</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Pitch variation</strong></td>
-<td style="text-align: left;">SD of F0, in semitones from the speaker’s own median; octave errors dropped</td>
+<td style="text-align: left;">SD of F0 in semitones from his own median; octave errors dropped</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Relative pitch</strong></td>
-<td style="text-align: left;">Clip median F0 vs. the speaker’s usual pitch</td>
+<td style="text-align: left;"><strong>Issues</strong></td>
+<td style="text-align: left;">Issue words per 100 words (six short dictionaries)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Text</strong></td>
-<td style="text-align: left;">Hedges (<em>maybe, I guess, kind of</em>, but not “what kind of”) and issue words per 100 words</td>
+<td style="text-align: left;"><strong>Opponent</strong></td>
+<td style="text-align: left;">Mentions of the other candidate by name, per 100 words</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><strong>We vs. I</strong></td>
+<td style="text-align: left;">Share of first-person words that are <em>we/us/our</em></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><strong>Face size</strong></td>
-<td style="text-align: left;">Legislator’s face box as % of the frame (checked by eye)</td>
+<td style="text-align: left;">His face box as % of the frame (checked by eye)</td>
 </tr>
 </tbody>
 </table>
-<p><span class="note">Pitch is measured against each person’s own voice, so natural voice differences don’t drive results. Each legislator counts once.</span></p>
-<h2 id="result-1-delivery-by-gender" class="anchored">Result 1: delivery by gender</h2>
-<p><span class="note">Each dot is one legislator, averaged over their clips.</span></p>
+<h2 id="result-1-how-they-sounded" class="anchored">Result 1: how they sounded</h2>
+<p><span class="note">Each dot is one clip; shape = speech, interview or ad. Differences hold the context constant.</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <span class="fill">[Figure 1 appears after you run the script]</span>
@@ -632,36 +636,33 @@ body { background: #fbfaf7; }
 </div>
 <p><span class="fill">[Findings fill in automatically from outputs/]</span></p>
 <div class="listen">
-<p><strong>Hear the difference.</strong> <span class="fill">[Fastest and slowest clips fill in here]</span></p>
+<p><strong>Hear them.</strong> <span class="fill">[One typical clip per candidate fills in here]</span></p>
 </div>
 <h2 id="takeaway" class="anchored">Takeaway</h2>
 <p><span class="fill">[One sentence that answers the question, using your key number. Write this yourself: it is the interpretation you will defend in Q&amp;A.]</span></p>
 </div>
 <div class="col">
-<h2 id="result-2-delivery-by-issue" class="anchored">Result 2: delivery by issue</h2>
-<p><span class="note">Each dot is one legislator on one issue; bars are group means. Only legislators heard on 2+ issues. Above 0 = higher than their usual pitch.</span></p>
+<h2 id="result-2-what-they-talked-about" class="anchored">Result 2: what they talked about</h2>
 <div class="cell">
 <div class="cell-output-display">
 <span class="fill">[Figure 2 appears after you run the script]</span>
 </div>
 </div>
-<p><strong>Finding:</strong> <span class="fill">[Your reading of Figure 2: on which issues did legislators speak above their usual pitch, and did women and men differ?]</span></p>
-<p><strong>H3:</strong> <span class="fill">[Gender gap by issue fills in here]</span></p>
-<h2 id="result-3-camera-framing" class="anchored">Result 3: camera framing</h2>
-<p><span class="note">Each dot is one legislator; only frames where the largest face box was checked to be them.</span></p>
+<p><strong>Finding:</strong> <span class="fill">[Opponent mentions and we vs. I fill in here]</span></p>
+<h2 id="result-3-over-the-campaign" class="anchored">Result 3: over the campaign</h2>
 <div class="cell">
 <div class="cell-output-display">
 <span class="fill">[Figure 3 appears after you run the script]</span>
 </div>
 </div>
-<div class="framing-row">
+<p><strong>Finding:</strong> <span class="fill">[Your reading of Figure 3: did attacks on the opponent rise in the general election (H3)? Name the phases with only one event.]</span></p>
+<h2 id="result-4-how-the-camera-showed-them" class="anchored">Result 4: how the camera showed them</h2>
 <div class="cell">
 <div class="cell-output-display">
-<span class="fill">[Example frame with face box]</span>
+<span class="fill">[Figure 4 appears after you run the script]</span>
 </div>
 </div>
 <p><span class="fill">[Framing finding fills in here]</span></p>
-</div>
 </div>
 </div>
 </div>
